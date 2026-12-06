@@ -113,7 +113,7 @@ average of them measures none of them.
 
 | Period | Sittings | Attended | Attendance | Questions | Debates | Private member bills | Committees |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| 20/07/2026 to 13/08/2026 | 19 | 13 | 68.4% | — | — | — | — |
+| 20/07/2026 to 13/08/2026; 30/11/2026 to 03/12/2026 | 23 | 3 | 13.0% | — | — | — | — |
 | 28/01/2026 to 02/04/2026; 16/04/2026 to 18/04/2026 | 30 | 27 | 90.0% | — | — | — | — |
 | 01/12/2025 to 19/12/2025 | 15 | 0 | 0.0% | — | — | — | — |
 | 21/07/2025 to 21/08/2025 | 21 | 17 | 81.0% | — | — | — | — |
@@ -142,11 +142,11 @@ row is present it is kept separate rather than merged, so every figure carries i
 
 MoSPI reports central projects **by state only**. These are the state's projects, not this constituency's — no district or constituency breakdown exists in the source, and Kaun does not guess one from a project's name.
 
-The 6 projects in Manipur furthest above sanctioned cost, as of the Sep 2026 report.
+The 6 projects in Manipur furthest above sanctioned cost, as of the Oct 2026 report.
 
 | Project | Ministry | Sanctioned | Latest cost | Overrun | Schedule | Progress |
 |---|---|---:|---:|---:|---|---:|
-| [Jiribam-Imphal 110 km](https://kaun.city/india/projects/705391) | Ministry of Railways | ₹14,323 Cr | ₹21,886 Cr | +₹7,563 Cr | 30 months later | 79% |
+| [Jiribam-Imphal 109.6 km](https://kaun.city/india/projects/705391) | Ministry of Railways | ₹14,323 Cr | ₹21,886 Cr | +₹7,563 Cr | 30 months later | 79% |
 | [Thoubal Multipurpose Project](https://kaun.city/india/projects/701400) | Department of Water Resources, River Development & GR | ₹1,449 Cr | ₹1,822 Cr | +₹373 Cr | 84 months later | 99% |
 | [Widening/Improvement of existing 2-Lane road to 4-Lane Divided Highway from Sekmai to Nilakuthi section of Imphal-Kohima Road Design Chainage from Km 297700 to Km 308729 of NH-39 New NH-02 in state of Manipur on EPC mode Pkg-5B](https://kaun.city/india/projects/618298) | Ministry of Road Transport & Highways | ₹212 Cr | ₹212 Cr | no change | 45 months later | 96% |
 | [Improvement/Up-gradation of existing 2-Lane Road to 4-Lane Divided Highway from Daili to Kuraopokpi section of Imphal-Kohima road NH-02 Design Chainage from Km 274610 to Km 287000 in the state of Manipur on EPC mode Pkg-4B](https://kaun.city/india/projects/618299) | Ministry of Road Transport & Highways | ₹269 Cr | ₹269 Cr | no change | 8 months later | 59% |
@@ -169,4 +169,4 @@ The 6 projects in Manipur furthest above sanctioned cost, as of the Sep 2026 rep
 | MPLADS allocation and spend | [eSAKSHI (MoSPI)](https://mplads.gov.in) | eSAKSHI is the official source. Rows from Empowered Indian, where present, are labelled unofficial. |
 | Central projects ≥ ₹150 crore | [MoSPI Flash Report, Table 6 (PAIMANA)](https://www.mospi.gov.in) | Monthly, with a ~7–8 week publication lag. Published with a state column and nothing finer. |
 
-_Auto-generated on 2026-11-29 by [`scripts/generate-wiki/india-index.mjs`](https://github.com/kaun-city/kaun/blob/master/scripts/generate-wiki/india-index.mjs), reading the kaun.city Supabase tables with the public anon key. Refreshed weekly by the `refresh-india-wiki` workflow; if something looks wrong the source of truth is the database, so please [open an issue](https://github.com/kaun-city/kaun/issues/new) with the seat code and the correction._
+_Auto-generated on 2026-12-06 by [`scripts/generate-wiki/india-index.mjs`](https://github.com/kaun-city/kaun/blob/master/scripts/generate-wiki/india-index.mjs), reading the kaun.city Supabase tables with the public anon key. Refreshed weekly by the `refresh-india-wiki` workflow; if something looks wrong the source of truth is the database, so please [open an issue](https://github.com/kaun-city/kaun/issues/new) with the seat code and the correction._

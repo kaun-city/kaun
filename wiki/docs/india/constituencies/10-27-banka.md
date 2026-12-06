@@ -96,7 +96,7 @@ average of them measures none of them.
 
 | Period | Sittings | Attended | Attendance | Questions | Debates | Private member bills | Committees |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| 20/07/2026 to 13/08/2026 | 19 | 14 | 73.7% | — | — | — | — |
+| 20/07/2026 to 13/08/2026; 30/11/2026 to 03/12/2026 | 23 | 16 | 69.6% | — | — | — | — |
 | 28/01/2026 to 02/04/2026; 16/04/2026 to 18/04/2026 | 30 | 21 | 70.0% | — | — | — | — |
 | 01/12/2025 to 19/12/2025 | 15 | 13 | 86.7% | — | — | — | — |
 | 21/07/2025 to 21/08/2025 | 21 | 12 | 57.1% | — | 1 | — | — |
@@ -125,15 +125,15 @@ row is present it is kept separate rather than merged, so every figure carries i
 
 MoSPI reports central projects **by state only**. These are the state's projects, not this constituency's — no district or constituency breakdown exists in the source, and Kaun does not guess one from a project's name.
 
-The 6 projects in Bihar furthest above sanctioned cost, as of the Sep 2026 report.
+The 6 projects in Bihar furthest above sanctioned cost, as of the Oct 2026 report.
 
 | Project | Ministry | Sanctioned | Latest cost | Overrun | Schedule | Progress |
 |---|---|---:|---:|---:|---|---:|
-| [Hajipur-Sagauli via Vaishali 148.3 km](https://kaun.city/india/projects/705366) | Ministry of Railways | ₹2,067 Cr | ₹3,991 Cr | +₹1,924 Cr | 87 months later | 74% |
+| [Hajipur-Sagauli via Vaishali 148.3 km](https://kaun.city/india/projects/705366) | Ministry of Railways | ₹2,067 Cr | ₹3,991 Cr | +₹1,924 Cr | 87 months later | 76% |
 | [Barauni Refinery Capacity Expansion from 6.0 to 9.0 MMTPA](https://kaun.city/india/projects/701324) | Ministry of Petroleum & Natural Gas | ₹14,810 Cr | ₹16,724 Cr | +₹1,914 Cr | 44 months later | 93% |
-| [Fatuah-Islampur incl. material modification for extension of new line from Neora to Daniawan Daniawan to Biharsharif Biharsharif to Barbigha Barbigha to Sheikhpura](https://kaun.city/india/projects/705373) | Ministry of Railways | ₹1,473 Cr | ₹3,259 Cr | +₹1,786 Cr | 29 months later | 95% |
+| [Fatuah-Islampur incl. material modification for extension of new line from Neora to Daniawan Daniawan to Biharsharif Biharsharif to Barbigha Barbigha to Sheikhpura](https://kaun.city/india/projects/705373) | Ministry of Railways | ₹1,473 Cr | ₹3,259 Cr | +₹1,786 Cr | 29 months later | 98% |
 | [Araria-Supaul 92 km](https://kaun.city/india/projects/705368) | Ministry of Railways | ₹1,605 Cr | ₹2,621 Cr | +₹1,016 Cr | 34 months later | 40% |
-| [Bakhtiyarpur-Rajauli Pkg-III from km. 101.630 to km.152.520](https://kaun.city/india/projects/618862) | Ministry of Road Transport & Highways | ₹2,156 Cr | ₹3,047 Cr | +₹890 Cr | 28 months later | 99% |
+| [Bakhtiyarpur-Rajauli Pkg-III from km. 101.630 to km.152.520](https://kaun.city/india/projects/618862) | Ministry of Road Transport & Highways | ₹2,156 Cr | ₹3,047 Cr | +₹890 Cr | 29 months later | 99% |
 | [Khagaria-Kusheshwarsthan 44 km](https://kaun.city/india/projects/705364) | Ministry of Railways | ₹614 Cr | ₹1,384 Cr | +₹770 Cr | 95 months later | 51% |
 
 [All central projects, ranked and filterable →](../projects.md) · [on kaun.city →](https://kaun.city/india/projects?state=10)
@@ -152,4 +152,4 @@ The 6 projects in Bihar furthest above sanctioned cost, as of the Sep 2026 repor
 | MPLADS allocation and spend | [eSAKSHI (MoSPI)](https://mplads.gov.in) | eSAKSHI is the official source. Rows from Empowered Indian, where present, are labelled unofficial. |
 | Central projects ≥ ₹150 crore | [MoSPI Flash Report, Table 6 (PAIMANA)](https://www.mospi.gov.in) | Monthly, with a ~7–8 week publication lag. Published with a state column and nothing finer. |
 
-_Auto-generated on 2026-11-29 by [`scripts/generate-wiki/india-index.mjs`](https://github.com/kaun-city/kaun/blob/master/scripts/generate-wiki/india-index.mjs), reading the kaun.city Supabase tables with the public anon key. Refreshed weekly by the `refresh-india-wiki` workflow; if something looks wrong the source of truth is the database, so please [open an issue](https://github.com/kaun-city/kaun/issues/new) with the seat code and the correction._
+_Auto-generated on 2026-12-06 by [`scripts/generate-wiki/india-index.mjs`](https://github.com/kaun-city/kaun/blob/master/scripts/generate-wiki/india-index.mjs), reading the kaun.city Supabase tables with the public anon key. Refreshed weekly by the `refresh-india-wiki` workflow; if something looks wrong the source of truth is the database, so please [open an issue](https://github.com/kaun-city/kaun/issues/new) with the seat code and the correction._

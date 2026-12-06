@@ -100,9 +100,10 @@ average of them measures none of them.
 
 | Period | Sittings | Attended | Attendance | Questions | Debates | Private member bills | Committees |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| 20/07/2026 to 13/08/2026 | 19 | 18 | 94.7% | — | — | — | — |
+| 20/07/2026 to 13/08/2026; 30/11/2026 to 03/12/2026 | 23 | 21 | 91.3% | — | — | — | — |
 | 28/01/2026 to 02/04/2026; 16/04/2026 to 18/04/2026 | 30 | 27 | 90.0% | — | — | — | — |
 | 01/12/2025 to 19/12/2025 | 15 | 15 | 100.0% | — | — | — | — |
+| 21/07/2025 to 21/08/2025 | 21 | 20 | 95.2% | — | 3 | — | — |
 | 21/07/2025 to 21/08/2025 | 21 | 20 | 95.2% | — | 3 | — | — |
 | 31/01/2025 to 13/02/2025; 10/03/2025 to 04/04/2025 | 26 | 23 | 88.5% | — | 70 | — | — |
 | 25/11/2024 to 20/12/2024 | 20 | 17 | 85.0% | — | 129 | — | — |
@@ -129,14 +130,14 @@ row is present it is kept separate rather than merged, so every figure carries i
 
 MoSPI reports central projects **by state only**. These are the state's projects, not this constituency's — no district or constituency breakdown exists in the source, and Kaun does not guess one from a project's name.
 
-The 6 projects in Jharkhand furthest above sanctioned cost, as of the Sep 2026 report.
+The 6 projects in Jharkhand furthest above sanctioned cost, as of the Oct 2026 report.
 
 | Project | Ministry | Sanctioned | Latest cost | Overrun | Schedule | Progress |
 |---|---|---:|---:|---:|---|---:|
 | [Subernarekha Multipurpose Project, Jharkhand](https://kaun.city/india/projects/701376) | Department of Water Resources, River Development & GR | ₹3,808 Cr | ₹9,580 Cr | +₹5,772 Cr | 75 months later | 70% |
 | [Patratu Thermal Power Station Expansion Project Phase-I [3x800 MW]](https://kaun.city/india/projects/400261) | Ministry of Power | ₹18,668 Cr | ₹21,872 Cr | +₹3,204 Cr | 49 months later | 93% |
 | [Shivpur-Kathautia New Rail [BG] Line [49 km] [Package II of Tori-Shivpur-Kathautia line]](https://kaun.city/india/projects/400416) | Ministry of Coal | ₹1,800 Cr | ₹2,564 Cr | +₹765 Cr | 24 months later | 72% |
-| [New Sinter Plant at BSL, SAIL](https://kaun.city/india/projects/400174) | Ministry of Steel | ₹1,034 Cr | ₹1,752 Cr | +₹718 Cr | 4 months earlier | 70% |
+| [New Sinter Plant at BSL, SAIL](https://kaun.city/india/projects/400174) | Ministry of Steel | ₹1,034 Cr | ₹1,752 Cr | +₹718 Cr | 4 months earlier | 73% |
 | [Koderma-Ranchi 189 km](https://kaun.city/india/projects/705374) | Ministry of Railways | ₹3,858 Cr | ₹4,308 Cr | +₹450 Cr | 120 months earlier | 100% |
 | [Badam Coal Mining project of NTPC](https://kaun.city/india/projects/603293) | Ministry of Power | ₹502 Cr | ₹784 Cr | +₹282 Cr | 344 months earlier | 68% |
 
@@ -156,4 +157,4 @@ The 6 projects in Jharkhand furthest above sanctioned cost, as of the Sep 2026 r
 | MPLADS allocation and spend | [eSAKSHI (MoSPI)](https://mplads.gov.in) | eSAKSHI is the official source. Rows from Empowered Indian, where present, are labelled unofficial. |
 | Central projects ≥ ₹150 crore | [MoSPI Flash Report, Table 6 (PAIMANA)](https://www.mospi.gov.in) | Monthly, with a ~7–8 week publication lag. Published with a state column and nothing finer. |
 
-_Auto-generated on 2026-11-29 by [`scripts/generate-wiki/india-index.mjs`](https://github.com/kaun-city/kaun/blob/master/scripts/generate-wiki/india-index.mjs), reading the kaun.city Supabase tables with the public anon key. Refreshed weekly by the `refresh-india-wiki` workflow; if something looks wrong the source of truth is the database, so please [open an issue](https://github.com/kaun-city/kaun/issues/new) with the seat code and the correction._
+_Auto-generated on 2026-12-06 by [`scripts/generate-wiki/india-index.mjs`](https://github.com/kaun-city/kaun/blob/master/scripts/generate-wiki/india-index.mjs), reading the kaun.city Supabase tables with the public anon key. Refreshed weekly by the `refresh-india-wiki` workflow; if something looks wrong the source of truth is the database, so please [open an issue](https://github.com/kaun-city/kaun/issues/new) with the seat code and the correction._

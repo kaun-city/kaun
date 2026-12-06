@@ -114,10 +114,9 @@ Sessions in this term for which metrics **were** recorded:
 
 | Period | Sittings | Attended | Attendance | Questions | Debates | Private member bills | Committees |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| 20/07/2026 to 13/08/2026 | 19 | 0 | 0.0% | — | — | — | — |
+| 20/07/2026 to 13/08/2026; 30/11/2026 to 03/12/2026 | 23 | 0 | 0.0% | — | — | — | — |
 | 28/01/2026 to 02/04/2026; 16/04/2026 to 18/04/2026 | 30 | 0 | 0.0% | — | — | — | — |
 | 01/12/2025 to 19/12/2025 | 15 | 0 | 0.0% | — | — | — | — |
-| 21/07/2025 to 21/08/2025 | 21 | 0 | 0.0% | — | 4 | — | — |
 | 21/07/2025 to 21/08/2025 | 21 | 0 | 0.0% | — | 4 | — | — |
 | 31/01/2025 to 13/02/2025; 10/03/2025 to 04/04/2025 | 26 | 0 | 0.0% | — | 25 | — | — |
 | 25/11/2024 to 20/12/2024 | 20 | 0 | 0.0% | — | 39 | — | — |
@@ -143,14 +142,14 @@ row is present it is kept separate rather than merged, so every figure carries i
 
 MoSPI reports central projects **by state only**. These are the state's projects, not this constituency's — no district or constituency breakdown exists in the source, and Kaun does not guess one from a project's name.
 
-The 5 projects in Goa furthest above sanctioned cost, as of the Sep 2026 report.
+The 5 projects in Goa furthest above sanctioned cost, as of the Oct 2026 report.
 
 | Project | Ministry | Sanctioned | Latest cost | Overrun | Schedule | Progress |
 |---|---|---:|---:|---:|---|---:|
-| [4-Laning from End of Zuari approaches to Start of Margao Bypass section of NH-66 from Km 536.800 to Km 543.450](https://kaun.city/india/projects/617941) | Ministry of Road Transport & Highways | ₹398 Cr | ₹398 Cr | no change | on original schedule | 2% |
-| [Construction of Six lane Elevated Corridor from Km. 508.000 to Km. 513.150 including approaches on NH-66](https://kaun.city/india/projects/617942) | Ministry of Road Transport & Highways | ₹641 Cr | ₹641 Cr | no change | 6 months later | 100% |
+| [4-Laning from End of Zuari approaches to Start of Margao Bypass section of NH-66 from Km 536.800 to Km 543.450](https://kaun.city/india/projects/617941) | Ministry of Road Transport & Highways | ₹398 Cr | ₹398 Cr | no change | on original schedule | 7% |
 | [4-laning of Navelim to Cuncolim Section of NH-66 from Km 554.245 to Km 561.480 on HAM Mode](https://kaun.city/india/projects/617943) | Ministry of Road Transport & Highways | ₹747 Cr | ₹747 Cr | no change | on original schedule | 0% |
-| [Chandorgaon-Cansaulim rail flyover 16 km Umbrella work PB57/2019-20/NR](https://kaun.city/india/projects/706865) | Ministry of Railways | ₹1,892 Cr | ₹1,892 Cr | no change | — | 0% |
+| [4-laning of Ponda to Bhoma Section of NH-748 from km 125.440 to Km 135.050 on EPC Mode](https://kaun.city/india/projects/618058) | Ministry of Road Transport & Highways | ₹557 Cr | ₹557 Cr | no change | on original schedule | 0% |
+| [Chandorgaon-Cansaulim rail flyover 16 km Umbrella work PB57/2019-20/NR](https://kaun.city/india/projects/706865) | Ministry of Railways | ₹1,892 Cr | ₹1,892 Cr | no change | unchanged 1 months | 0% |
 | [Construction of 4L Flyover from MES College Junction to Bogmalo Junction on NH- 566 from Km. 7.106 to Km. 10.460 and 4L VUP at Queeny Nagar Junction from Km. 3.330 to Km. 4.550](https://kaun.city/india/projects/618609) | Ministry of Road Transport & Highways | ₹463 Cr | ₹316 Cr | −₹147 Cr | 10 months later | 59% |
 
 [All central projects, ranked and filterable →](../projects.md) · [on kaun.city →](https://kaun.city/india/projects?state=30)
@@ -169,4 +168,4 @@ The 5 projects in Goa furthest above sanctioned cost, as of the Sep 2026 report.
 | MPLADS allocation and spend | [eSAKSHI (MoSPI)](https://mplads.gov.in) | eSAKSHI is the official source. Rows from Empowered Indian, where present, are labelled unofficial. |
 | Central projects ≥ ₹150 crore | [MoSPI Flash Report, Table 6 (PAIMANA)](https://www.mospi.gov.in) | Monthly, with a ~7–8 week publication lag. Published with a state column and nothing finer. |
 
-_Auto-generated on 2026-11-29 by [`scripts/generate-wiki/india-index.mjs`](https://github.com/kaun-city/kaun/blob/master/scripts/generate-wiki/india-index.mjs), reading the kaun.city Supabase tables with the public anon key. Refreshed weekly by the `refresh-india-wiki` workflow; if something looks wrong the source of truth is the database, so please [open an issue](https://github.com/kaun-city/kaun/issues/new) with the seat code and the correction._
+_Auto-generated on 2026-12-06 by [`scripts/generate-wiki/india-index.mjs`](https://github.com/kaun-city/kaun/blob/master/scripts/generate-wiki/india-index.mjs), reading the kaun.city Supabase tables with the public anon key. Refreshed weekly by the `refresh-india-wiki` workflow; if something looks wrong the source of truth is the database, so please [open an issue](https://github.com/kaun-city/kaun/issues/new) with the seat code and the correction._

@@ -126,7 +126,7 @@ average of them measures none of them.
 
 | Period | Sittings | Attended | Attendance | Questions | Debates | Private member bills | Committees |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| 20/07/2026 to 13/08/2026 | 19 | 19 | 100.0% | — | — | — | — |
+| 20/07/2026 to 13/08/2026; 30/11/2026 to 03/12/2026 | 23 | 22 | 95.7% | — | — | — | — |
 | 28/01/2026 to 02/04/2026; 16/04/2026 to 18/04/2026 | 30 | 30 | 100.0% | — | — | — | — |
 | 01/12/2025 to 19/12/2025 | 15 | 15 | 100.0% | — | — | — | — |
 | 21/07/2025 to 21/08/2025 | 21 | 20 | 95.2% | — | — | — | — |
@@ -155,12 +155,12 @@ row is present it is kept separate rather than merged, so every figure carries i
 
 MoSPI reports central projects **by state only**. These are the state's projects, not this constituency's — no district or constituency breakdown exists in the source, and Kaun does not guess one from a project's name.
 
-The 6 projects in Mizoram furthest above sanctioned cost, as of the Sep 2026 report.
+The 6 projects in Mizoram furthest above sanctioned cost, as of the Oct 2026 report.
 
 | Project | Ministry | Sanctioned | Latest cost | Overrun | Schedule | Progress |
 |---|---|---:|---:|---:|---|---:|
 | [Construction of Permanent Campus for NIT Mizoram at Lengpui, Aizawl](https://kaun.city/india/projects/612876) | Department of Higher Education | ₹474 Cr | ₹474 Cr | no change | 93 months earlier | 4% |
-| [LPG Bottling Plant at Mualkhang](https://kaun.city/india/projects/617829) | Ministry of Petroleum & Natural Gas | ₹226 Cr | ₹226 Cr | no change | 5 months earlier | 35% |
+| [LPG Bottling Plant at Mualkhang](https://kaun.city/india/projects/617829) | Ministry of Petroleum & Natural Gas | ₹226 Cr | ₹226 Cr | no change | 5 months earlier | 36% |
 | [4-Laning of Vairengte - Chhimluang section Package-3 of NH-306 from Existing Chainage km 43000 to Km 59700 Design Chainage km 46000 to km 60850 on Silchar - Vairengte- Sairang road in the State of Mizoram under Bharatmala Pariyojna under NHO-NE. Package-1&2 in Assam state](https://kaun.city/india/projects/618316) | Ministry of Road Transport & Highways | ₹491 Cr | ₹491 Cr | no change | 1 month earlier | 18% |
 | [4-Laning of chhimluang-Kolasib from section pkg-4 of NH-306 & NH-6 existing chainage km 59700 to km 86000 design chainage km 61000 to km 77500 on Silchar- vairengte-sairang road in the state of Mizoram under Bharatmala Pariyojna on EPC mode Vairengte - Sairang Pkg-4](https://kaun.city/india/projects/618317) | Ministry of Road Transport & Highways | ₹562 Cr | ₹562 Cr | no change | 1 month earlier | 17% |
 | [4-Laning of Kolasib - Sethawn section Package-5 of NH-6 from Existing Chainage km 86000 to km 107850 Design Chainage km 77500 to km 95500 on silchar - vairengte - sairang road under Bharatmala Pariyojna on EPC mode under NHO-NE Vairengte - Sairang Pkg-5](https://kaun.city/india/projects/618318) | Ministry of Road Transport & Highways | ₹720 Cr | ₹720 Cr | no change | 1 month earlier | 12% |
@@ -182,4 +182,4 @@ The 6 projects in Mizoram furthest above sanctioned cost, as of the Sep 2026 rep
 | MPLADS allocation and spend | [eSAKSHI (MoSPI)](https://mplads.gov.in) | eSAKSHI is the official source. Rows from Empowered Indian, where present, are labelled unofficial. |
 | Central projects ≥ ₹150 crore | [MoSPI Flash Report, Table 6 (PAIMANA)](https://www.mospi.gov.in) | Monthly, with a ~7–8 week publication lag. Published with a state column and nothing finer. |
 
-_Auto-generated on 2026-11-29 by [`scripts/generate-wiki/india-index.mjs`](https://github.com/kaun-city/kaun/blob/master/scripts/generate-wiki/india-index.mjs), reading the kaun.city Supabase tables with the public anon key. Refreshed weekly by the `refresh-india-wiki` workflow; if something looks wrong the source of truth is the database, so please [open an issue](https://github.com/kaun-city/kaun/issues/new) with the seat code and the correction._
+_Auto-generated on 2026-12-06 by [`scripts/generate-wiki/india-index.mjs`](https://github.com/kaun-city/kaun/blob/master/scripts/generate-wiki/india-index.mjs), reading the kaun.city Supabase tables with the public anon key. Refreshed weekly by the `refresh-india-wiki` workflow; if something looks wrong the source of truth is the database, so please [open an issue](https://github.com/kaun-city/kaun/issues/new) with the seat code and the correction._

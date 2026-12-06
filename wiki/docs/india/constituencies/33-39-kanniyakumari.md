@@ -100,7 +100,7 @@ average of them measures none of them.
 
 | Period | Sittings | Attended | Attendance | Questions | Debates | Private member bills | Committees |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| 20/07/2026 to 13/08/2026 | 19 | 18 | 94.7% | — | — | — | — |
+| 20/07/2026 to 13/08/2026; 30/11/2026 to 03/12/2026 | 23 | 21 | 91.3% | — | — | — | — |
 | 28/01/2026 to 02/04/2026; 16/04/2026 to 18/04/2026 | 30 | 28 | 93.3% | — | — | — | — |
 | 28/01/2026 to 02/04/2026; 16/04/2026 to 18/04/2026 | 30 | 28 | 93.3% | — | — | — | — |
 | 01/12/2025 to 19/12/2025 | 15 | 14 | 93.3% | — | — | — | — |
@@ -131,16 +131,16 @@ row is present it is kept separate rather than merged, so every figure carries i
 
 MoSPI reports central projects **by state only**. These are the state's projects, not this constituency's — no district or constituency breakdown exists in the source, and Kaun does not guess one from a project's name.
 
-The 6 projects in Tamil Nadu furthest above sanctioned cost, as of the Sep 2026 report.
+The 6 projects in Tamil Nadu furthest above sanctioned cost, as of the Oct 2026 report.
 
 | Project | Ministry | Sanctioned | Latest cost | Overrun | Schedule | Progress |
 |---|---|---:|---:|---:|---|---:|
 | [CBR 9 MMTPA Project](https://kaun.city/india/projects/604795) | Ministry of Petroleum & Natural Gas | ₹31,580 Cr | ₹36,354 Cr | +₹4,774 Cr | 40 months later | 10% |
 | [Mayiladuturai-Tiruvarur-Karaikkudi & Tiruturaipundi-Agastiyampalli, incl restoration of Needamangalam-Mannargudi line and Mannargudi-Pattukottai, with new material modification of Thanjavur-Pattukottai 47.2 km](https://kaun.city/india/projects/400274) | Ministry of Railways | ₹1,384 Cr | ₹3,118 Cr | +₹1,734 Cr | 133 months later | 78% |
-| [Madurai-Tuticorin via Aruppukkottai 143.5 km](https://kaun.city/india/projects/705489) | Ministry of Railways | ₹601 Cr | ₹2,053 Cr | +₹1,452 Cr | 114 months later | 14% |
+| [Madurai-Tuticorin via Aruppukkottai 143.5 km](https://kaun.city/india/projects/705489) | Ministry of Railways | ₹601 Cr | ₹2,053 Cr | +₹1,452 Cr | 80 months later | 14% |
 | [ALL India Institute of Medical Sciences-AIIMS Madurai](https://kaun.city/india/projects/701168) | Ministry of Health & Family Welfare | ₹1,264 Cr | ₹2,022 Cr | +₹758 Cr | 50 months later | 60% |
-| [Mahabalipuram - Pondicherry Pkg-II [Mugaiyur to Marakkanam]](https://kaun.city/india/projects/619130) | Ministry of Road Transport & Highways | ₹1,116 Cr | ₹1,464 Cr | +₹348 Cr | 15 months later | 53% |
-| [Balance works of four lane from km 43.950 Thiruvallur Bypass to km 61.470 Veppampattu Bypass passing through Thannerkulam, Thozur and Sevapet Bypass 17.520 kms of Tirupathi- Tiruttani- Chennai section of NH 205](https://kaun.city/india/projects/619222) | Ministry of Road Transport & Highways | ₹468 Cr | ₹700 Cr | +₹232 Cr | 25 months later | 98% |
+| [Mahabalipuram - Pondicherry Pkg-II [Mugaiyur to Marakkanam]](https://kaun.city/india/projects/619130) | Ministry of Road Transport & Highways | ₹1,116 Cr | ₹1,464 Cr | +₹348 Cr | 17 months later | 53% |
+| [Balance works of four lane from km 43.950 Thiruvallur Bypass to km 61.470 Veppampattu Bypass passing through Thannerkulam, Thozur and Sevapet Bypass 17.520 kms of Tirupathi- Tiruttani- Chennai section of NH 205](https://kaun.city/india/projects/619222) | Ministry of Road Transport & Highways | ₹468 Cr | ₹700 Cr | +₹232 Cr | 26 months later | 98% |
 
 [All central projects, ranked and filterable →](../projects.md) · [on kaun.city →](https://kaun.city/india/projects?state=33)
 
@@ -158,4 +158,4 @@ The 6 projects in Tamil Nadu furthest above sanctioned cost, as of the Sep 2026 
 | MPLADS allocation and spend | [eSAKSHI (MoSPI)](https://mplads.gov.in) | eSAKSHI is the official source. Rows from Empowered Indian, where present, are labelled unofficial. |
 | Central projects ≥ ₹150 crore | [MoSPI Flash Report, Table 6 (PAIMANA)](https://www.mospi.gov.in) | Monthly, with a ~7–8 week publication lag. Published with a state column and nothing finer. |
 
-_Auto-generated on 2026-11-29 by [`scripts/generate-wiki/india-index.mjs`](https://github.com/kaun-city/kaun/blob/master/scripts/generate-wiki/india-index.mjs), reading the kaun.city Supabase tables with the public anon key. Refreshed weekly by the `refresh-india-wiki` workflow; if something looks wrong the source of truth is the database, so please [open an issue](https://github.com/kaun-city/kaun/issues/new) with the seat code and the correction._
+_Auto-generated on 2026-12-06 by [`scripts/generate-wiki/india-index.mjs`](https://github.com/kaun-city/kaun/blob/master/scripts/generate-wiki/india-index.mjs), reading the kaun.city Supabase tables with the public anon key. Refreshed weekly by the `refresh-india-wiki` workflow; if something looks wrong the source of truth is the database, so please [open an issue](https://github.com/kaun-city/kaun/issues/new) with the seat code and the correction._

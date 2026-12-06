@@ -1,6 +1,6 @@
 # Constituencies — India (Lok Sabha, 543)
 
-_Auto-generated on 2026-11-29 by [`scripts/generate-wiki/india-index.mjs`](https://github.com/kaun-city/kaun/blob/master/scripts/generate-wiki/india-index.mjs), reading the kaun.city Supabase tables with the public anon key. Refreshed weekly by the `refresh-india-wiki` workflow; if something looks wrong the source of truth is the database, so please [open an issue](https://github.com/kaun-city/kaun/issues/new) with the seat code and the correction._
+_Auto-generated on 2026-12-06 by [`scripts/generate-wiki/india-index.mjs`](https://github.com/kaun-city/kaun/blob/master/scripts/generate-wiki/india-index.mjs), reading the kaun.city Supabase tables with the public anon key. Refreshed weekly by the `refresh-india-wiki` workflow; if something looks wrong the source of truth is the database, so please [open an issue](https://github.com/kaun-city/kaun/issues/new) with the seat code and the correction._
 
 Every Lok Sabha seat gets a page here: who holds it, which assembly segments and districts
 it is made of, what its MP has declared, and what Parliament records of their work. Each seat
@@ -28,11 +28,11 @@ means the pipeline has not landed yet, not that the seat has no data.
 | Dataset | Table | Rows readable | Status |
 |---|---|---:|---|
 | Seats, boundaries and reservation | `in_constituencies` | 543 | complete — all 543 seats |
-| Sitting MPs (18th Lok Sabha) | `in_mps` | 540 | 540 seats matched to a sitting MP · 3 vacant |
+| Sitting MPs (18th Lok Sabha) | `in_mps` | 539 | 519 seats matched to a sitting MP · 20 awaiting a reviewed alias row · 4 vacant |
 | Nomination affidavits (publicly cleared) | `in_mp_affidavits` | 543 | 543 seats |
-| Parliamentary activity | `in_mp_activity` | 4,878 | 545 MPs |
+| Parliamentary activity | `in_mp_activity` | 4,879 | 545 MPs |
 | MPLADS allocation and spend | `in_mplads_summary` | 553 | 516 seats |
-| Central projects ≥ ₹150 Cr | `in_central_projects` | 2,218 | latest report held: Sep 2026 |
+| Central projects ≥ ₹150 Cr | `in_central_projects` | 2,256 | latest report held: Oct 2026 |
 
 "Rows readable" is what the **public** anon role can see. `in_mp_affidavits` is row-restricted:
 an affidavit becomes readable only after its MyNeta↔seat join has been reviewed, so a low number
@@ -42,7 +42,7 @@ there means review is pending, not that the scrape failed.
 
 ## Seats by state
 
-543 seats across 36 states and union territories. 540 have a sitting MP in the roster; 3 do not.
+543 seats across 36 states and union territories. 519 have a sitting MP in the roster; 24 do not.
 
 A seat shows no MP for one of two reasons, and they are different reasons:
 
@@ -50,7 +50,7 @@ A seat shows no MP for one of two reasons, and they are different reasons:
   happened. Kaun keeps the predecessor's row and names them on the seat page, but never presents
   them as the current MP.
 - **Not matched** — the roster holds an MP whose constituency name has not yet been resolved to a
-  seat code. Names resolve through a reviewed alias table and exact
+  seat code. 20 sitting MPs (Rajmohan Unnithan — "Kasaragod"; Kodikunnil Suresh — "Mavelikkara"; Hibi Eden — "Ernakulam"; Shashi Tharoor — "Thiruvananthapuram"; K C Venugopal — "Alappuzha"; M P Abdussamad Samadani — "Ponnani"; K Sudhakaran — "Kannur"; E T Mohammed Basheer — "Malappuram"; K Radhakrishnan — "Alathur"; M K Raghavan — "Kozhikode"; K. Francis George — "Kottayam"; Suresh Gopi — "Thrissur"; V K Sreekandan — "Palakkad"; Adoor Prakash — "Attingal"; Shafi Parambil — "Vadakara"; N K Premachandran — "Kollam"; Anto Antony — "Pathanamthitta"; Dean Kuriakose — "Idukki"; Priyanka Gandhi Vadra — "Wayanad"; Benny Behanan — "Chalakudy") were awaiting a reviewed alias row when this page was generated. Names resolve through a reviewed alias table and exact
   normalized matching only — never by similarity — so an unresolved name stays visibly
   unresolved instead of being guessed onto a seat.
 
@@ -366,26 +366,26 @@ Jump to: [Andaman & Nicobar](#andaman-nicobar) · [Andhra Pradesh](#andhra-prade
 
 | Seat | Constituency | Reserved | Sitting MP | Party | Declared cases | Live |
 |---|---|---|---|---|---|---|
-| `32-1` | [Kasaragod](32-1-kasaragod.md) | — | Rajmohan Unnithan | INC | ⚠ 6 | [open →](https://kaun.city/india/c/32-1) |
-| `32-2` | [Kannur](32-2-kannur.md) | — | K Sudhakaran | INC | ⚠ 14 | [open →](https://kaun.city/india/c/32-2) |
-| `32-3` | [Vadakara](32-3-vadakara.md) | — | Shafi Parambil | INC | ⚠ 47 | [open →](https://kaun.city/india/c/32-3) |
-| `32-4` | [Wayanad](32-4-wayanad.md) | — | Priyanka Gandhi Vadra | INC | _pending review_ | [open →](https://kaun.city/india/c/32-4) |
-| `32-5` | [Kozhikode](32-5-kozhikode.md) | — | M K Raghavan | INC | ⚠ 4 | [open →](https://kaun.city/india/c/32-5) |
-| `32-6` | [Malappuram](32-6-malappuram.md) | — | E T Mohammed Basheer | IUML | ⚠ 1 | [open →](https://kaun.city/india/c/32-6) |
-| `32-7` | [Ponnani](32-7-ponnani.md) | — | M P Abdussamad Samadani | IUML | ⚠ 1 | [open →](https://kaun.city/india/c/32-7) |
-| `32-8` | [Palakkad](32-8-palakkad.md) | — | V K Sreekandan | INC | ⚠ 5 | [open →](https://kaun.city/india/c/32-8) |
-| `32-9` | [Alathur](32-9-alathur.md) | SC | K Radhakrishnan | CPI(M) | none declared | [open →](https://kaun.city/india/c/32-9) |
-| `32-10` | [Thrissur](32-10-thrissur.md) | — | Suresh Gopi | BJP | ⚠ 4 | [open →](https://kaun.city/india/c/32-10) |
-| `32-11` | [Chalakudy](32-11-chalakudy.md) | — | Benny Behanan | INC | ⚠ 5 | [open →](https://kaun.city/india/c/32-11) |
-| `32-12` | [Ernakulam](32-12-ernakulam.md) | — | Hibi Eden | INC | ⚠ 10 | [open →](https://kaun.city/india/c/32-12) |
-| `32-13` | [Idukki](32-13-idukki.md) | — | Dean Kuriakose | INC | ⚠ 88 | [open →](https://kaun.city/india/c/32-13) |
-| `32-14` | [Kottayam](32-14-kottayam.md) | — | K. Francis George | KEC | ⚠ 5 | [open →](https://kaun.city/india/c/32-14) |
-| `32-15` | [Alappuzha](32-15-alappuzha.md) | — | K C Venugopal | INC | ⚠ 1 | [open →](https://kaun.city/india/c/32-15) |
-| `32-16` | [Mavelikkara](32-16-mavelikkara.md) | SC | Kodikunnil Suresh | INC | ⚠ 6 | [open →](https://kaun.city/india/c/32-16) |
-| `32-17` | [Pathanamthitta](32-17-pathanamthitta.md) | — | Anto Antony | INC | ⚠ 5 | [open →](https://kaun.city/india/c/32-17) |
-| `32-18` | [Kollam](32-18-kollam.md) | — | N K Premachandran | RSP | ⚠ 5 | [open →](https://kaun.city/india/c/32-18) |
-| `32-19` | [Attingal](32-19-attingal.md) | — | Adoor Prakash | INC | ⚠ 13 | [open →](https://kaun.city/india/c/32-19) |
-| `32-20` | [Thiruvananthapuram](32-20-thiruvananthapuram.md) | — | Shashi Tharoor | INC | ⚠ 12 | [open →](https://kaun.city/india/c/32-20) |
+| `32-1` | [Kasaragod](32-1-kasaragod.md) | — | _not matched_ | — | ⚠ 6 | [open →](https://kaun.city/india/c/32-1) |
+| `32-2` | [Kannur](32-2-kannur.md) | — | _not matched_ | — | ⚠ 14 | [open →](https://kaun.city/india/c/32-2) |
+| `32-3` | [Vadakara](32-3-vadakara.md) | — | _not matched_ | — | ⚠ 47 | [open →](https://kaun.city/india/c/32-3) |
+| `32-4` | [Wayanad](32-4-wayanad.md) | — | _not matched_ | — | ⚠ 18 | [open →](https://kaun.city/india/c/32-4) |
+| `32-5` | [Kozhikode](32-5-kozhikode.md) | — | _not matched_ | — | ⚠ 4 | [open →](https://kaun.city/india/c/32-5) |
+| `32-6` | [Malappuram](32-6-malappuram.md) | — | _not matched_ | — | ⚠ 1 | [open →](https://kaun.city/india/c/32-6) |
+| `32-7` | [Ponnani](32-7-ponnani.md) | — | _not matched_ | — | ⚠ 1 | [open →](https://kaun.city/india/c/32-7) |
+| `32-8` | [Palakkad](32-8-palakkad.md) | — | _not matched_ | — | ⚠ 5 | [open →](https://kaun.city/india/c/32-8) |
+| `32-9` | [Alathur](32-9-alathur.md) | SC | _not matched_ | — | none declared | [open →](https://kaun.city/india/c/32-9) |
+| `32-10` | [Thrissur](32-10-thrissur.md) | — | _not matched_ | — | ⚠ 4 | [open →](https://kaun.city/india/c/32-10) |
+| `32-11` | [Chalakudy](32-11-chalakudy.md) | — | _not matched_ | — | ⚠ 5 | [open →](https://kaun.city/india/c/32-11) |
+| `32-12` | [Ernakulam](32-12-ernakulam.md) | — | _not matched_ | — | ⚠ 10 | [open →](https://kaun.city/india/c/32-12) |
+| `32-13` | [Idukki](32-13-idukki.md) | — | _not matched_ | — | ⚠ 88 | [open →](https://kaun.city/india/c/32-13) |
+| `32-14` | [Kottayam](32-14-kottayam.md) | — | _not matched_ | — | ⚠ 5 | [open →](https://kaun.city/india/c/32-14) |
+| `32-15` | [Alappuzha](32-15-alappuzha.md) | — | _not matched_ | — | ⚠ 1 | [open →](https://kaun.city/india/c/32-15) |
+| `32-16` | [Mavelikkara](32-16-mavelikkara.md) | SC | _not matched_ | — | ⚠ 6 | [open →](https://kaun.city/india/c/32-16) |
+| `32-17` | [Pathanamthitta](32-17-pathanamthitta.md) | — | _not matched_ | — | ⚠ 5 | [open →](https://kaun.city/india/c/32-17) |
+| `32-18` | [Kollam](32-18-kollam.md) | — | _not matched_ | — | ⚠ 5 | [open →](https://kaun.city/india/c/32-18) |
+| `32-19` | [Attingal](32-19-attingal.md) | — | _not matched_ | — | ⚠ 13 | [open →](https://kaun.city/india/c/32-19) |
+| `32-20` | [Thiruvananthapuram](32-20-thiruvananthapuram.md) | — | _not matched_ | — | ⚠ 12 | [open →](https://kaun.city/india/c/32-20) |
 
 ### Ladakh
 
@@ -837,7 +837,7 @@ Jump to: [Andaman & Nicobar](#andaman-nicobar) · [Andhra Pradesh](#andhra-prade
 | `19-27` | [Sreerampur](19-27-sreerampur.md) | — | Kalyan Banerjee | AITC | none declared | [open →](https://kaun.city/india/c/19-27) |
 | `19-28` | [Hooghly](19-28-hooghly.md) | — | Rachna Banerjee | AITC | none declared | [open →](https://kaun.city/india/c/19-28) |
 | `19-29` | [Arambag](19-29-arambag.md) | SC | Bag Mitali | AITC | none declared | [open →](https://kaun.city/india/c/19-29) |
-| `19-30` | [Tamluk](19-30-tamluk.md) | — | Abhijit Gangopadhyay | BJP | none declared | [open →](https://kaun.city/india/c/19-30) |
+| `19-30` | [Tamluk](19-30-tamluk.md) | — | _vacant — bypoll pending_ | — | none declared | [open →](https://kaun.city/india/c/19-30) |
 | `19-31` | [Kanthi](19-31-kanthi.md) | — | Adhikari Soumendu | BJP | ⚠ 6 | [open →](https://kaun.city/india/c/19-31) |
 | `19-32` | [Ghatal](19-32-ghatal.md) | — | Adhikari Deepak Dev | AITC | none declared | [open →](https://kaun.city/india/c/19-32) |
 | `19-33` | [Jhargram](19-33-jhargram.md) | ST | Kalipada Saren Kherwal | AITC | none declared | [open →](https://kaun.city/india/c/19-33) |
