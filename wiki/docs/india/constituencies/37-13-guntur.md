@@ -106,7 +106,7 @@ Sessions in this term for which metrics **were** recorded:
 
 | Period | Sittings | Attended | Attendance | Questions | Debates | Private member bills | Committees |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| 20/07/2026 to 13/08/2026 | 19 | 0 | 0.0% | — | — | — | — |
+| 20/07/2026 to 13/08/2026; 30/11/2026 to 03/12/2026 | 23 | 0 | 0.0% | — | — | — | — |
 | 28/01/2026 to 02/04/2026; 16/04/2026 to 18/04/2026 | 30 | 0 | 0.0% | — | — | — | — |
 | 01/12/2025 to 19/12/2025 | 15 | 0 | 0.0% | — | — | — | — |
 | 21/07/2025 to 21/08/2025 | 21 | 0 | 0.0% | — | 8 | — | — |
@@ -134,7 +134,7 @@ row is present it is kept separate rather than merged, so every figure carries i
 
 MoSPI reports central projects **by state only**. These are the state's projects, not this constituency's — no district or constituency breakdown exists in the source, and Kaun does not guess one from a project's name.
 
-The 6 projects in Andhra Pradesh furthest above sanctioned cost, as of the Sep 2026 report.
+The 6 projects in Andhra Pradesh furthest above sanctioned cost, as of the Oct 2026 report.
 
 | Project | Ministry | Sanctioned | Latest cost | Overrun | Schedule | Progress |
 |---|---|---:|---:|---:|---|---:|
@@ -142,7 +142,7 @@ The 6 projects in Andhra Pradesh furthest above sanctioned cost, as of the Sep 2
 | [Nadikude-Srikalahasti 308.7 km](https://kaun.city/india/projects/400298) | Ministry of Railways | ₹2,312 Cr | ₹5,906 Cr | +₹3,594 Cr | 10 months later | 42% |
 | [Guntakal - Guntur 401.47 km](https://kaun.city/india/projects/705633) | Ministry of Railways | ₹3,733 Cr | ₹4,771 Cr | +₹1,038 Cr | 12 months later | 94% |
 | [Sardar Gouthu Latchanna Thotapalli Barrage Project](https://kaun.city/india/projects/400100) | Department of Water Resources, River Development & GR | ₹353 Cr | ₹1,023 Cr | +₹670 Cr | 96 months later | 96% |
-| [Renigunta - Poyya - Naidupeta km 124.60 to km 183.4 of NH 71](https://kaun.city/india/projects/618700) | Ministry of Road Transport & Highways | ₹1,863 Cr | ₹2,510 Cr | +₹647 Cr | 33 months later | 99% |
+| [Renigunta - Poyya - Naidupeta km 124.60 to km 183.4 of NH 71](https://kaun.city/india/projects/618700) | Ministry of Road Transport & Highways | ₹1,863 Cr | ₹2,510 Cr | +₹647 Cr | 34 months later | 99% |
 | [6L of Anandapuram Pendurthi Anakapalli Section from km. 681.000 to km. 731.780 of NH-16](https://kaun.city/india/projects/618579) | Ministry of Road Transport & Highways | ₹2,527 Cr | ₹2,957 Cr | +₹430 Cr | 64 months later | 100% |
 
 [All central projects, ranked and filterable →](../projects.md) · [on kaun.city →](https://kaun.city/india/projects?state=37)
@@ -161,4 +161,4 @@ The 6 projects in Andhra Pradesh furthest above sanctioned cost, as of the Sep 2
 | MPLADS allocation and spend | [eSAKSHI (MoSPI)](https://mplads.gov.in) | eSAKSHI is the official source. Rows from Empowered Indian, where present, are labelled unofficial. |
 | Central projects ≥ ₹150 crore | [MoSPI Flash Report, Table 6 (PAIMANA)](https://www.mospi.gov.in) | Monthly, with a ~7–8 week publication lag. Published with a state column and nothing finer. |
 
-_Auto-generated on 2026-11-29 by [`scripts/generate-wiki/india-index.mjs`](https://github.com/kaun-city/kaun/blob/master/scripts/generate-wiki/india-index.mjs), reading the kaun.city Supabase tables with the public anon key. Refreshed weekly by the `refresh-india-wiki` workflow; if something looks wrong the source of truth is the database, so please [open an issue](https://github.com/kaun-city/kaun/issues/new) with the seat code and the correction._
+_Auto-generated on 2026-12-06 by [`scripts/generate-wiki/india-index.mjs`](https://github.com/kaun-city/kaun/blob/master/scripts/generate-wiki/india-index.mjs), reading the kaun.city Supabase tables with the public anon key. Refreshed weekly by the `refresh-india-wiki` workflow; if something looks wrong the source of truth is the database, so please [open an issue](https://github.com/kaun-city/kaun/issues/new) with the seat code and the correction._

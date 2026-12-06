@@ -127,10 +127,9 @@ Sessions in this term for which metrics **were** recorded:
 
 | Period | Sittings | Attended | Attendance | Questions | Debates | Private member bills | Committees |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| 20/07/2026 to 13/08/2026 | 19 | 0 | 0.0% | — | — | — | — |
+| 20/07/2026 to 13/08/2026; 30/11/2026 to 03/12/2026 | 23 | 0 | 0.0% | — | — | — | — |
 | 28/01/2026 to 02/04/2026; 16/04/2026 to 18/04/2026 | 30 | 0 | 0.0% | — | — | — | — |
 | 01/12/2025 to 19/12/2025 | 15 | 0 | 0.0% | — | — | — | — |
-| 21/07/2025 to 21/08/2025 | 21 | 0 | 0.0% | — | 47 | — | — |
 | 31/01/2025 to 13/02/2025; 10/03/2025 to 04/04/2025 | 26 | 0 | 0.0% | — | 553 | — | — |
 | 25/11/2024 to 20/12/2024 | 20 | 0 | 0.0% | — | 277 | — | — |
 | 22/07/2024 to 09/08/2024 | 16 | 0 | 0.0% | — | 266 | — | — |
@@ -155,16 +154,16 @@ row is present it is kept separate rather than merged, so every figure carries i
 
 MoSPI reports central projects **by state only**. These are the state's projects, not this constituency's — no district or constituency breakdown exists in the source, and Kaun does not guess one from a project's name.
 
-The 6 projects in Arunachal Pradesh furthest above sanctioned cost, as of the Sep 2026 report.
+The 6 projects in Arunachal Pradesh furthest above sanctioned cost, as of the Oct 2026 report.
 
 | Project | Ministry | Sanctioned | Latest cost | Overrun | Schedule | Progress |
 |---|---|---:|---:|---:|---|---:|
-| [Construction of road from Bomdilla9th Mile- Nafra Lada section of Frontier Highway NH-913 Package 1 9th mile-Nafra 19.554 to 70.00 50.446](https://kaun.city/india/projects/198592) | Ministry of Road Transport & Highways | ₹1,273 Cr | ₹1,273 Cr | no change | unchanged 0 months | 0% |
+| [Construction of road from Bomdilla9th Mile- Nafra Lada section of Frontier Highway NH-913 Package 1 9th mile-Nafra 19.554 to 70.00 50.446](https://kaun.city/india/projects/198592) | Ministry of Road Transport & Highways | ₹1,273 Cr | ₹1,273 Cr | no change | unchanged 1 months | 0% |
+| [Construction of Intermediate Lane with Hard shoulder road from km 130.125 to km 156.095 Package-4 of KharsangMiaoGandhigramVijaynagar section Spur of NH-913 Frontier Highway on EPC mode in the State of Arunachal Pradesh](https://kaun.city/india/projects/580133) | Ministry of Road Transport & Highways | ₹821 Cr | ₹821 Cr | no change | unchanged 0 months | 0% |
 | [Dibang Multipurpose Project](https://kaun.city/india/projects/602182) | Ministry of Power | ₹31,876 Cr | ₹31,876 Cr | no change | on original schedule | 18% |
-| [240MW Heo HE Project](https://kaun.city/india/projects/611698) | Ministry of Power | ₹1,939 Cr | ₹1,939 Cr | no change | unchanged 0 months | 8% |
-| [186 MW Tato-I H E Project](https://kaun.city/india/projects/611699) | Ministry of Power | ₹1,750 Cr | ₹1,750 Cr | no change | unchanged 0 months | 6% |
-| [700 MW Tato-II HE Project](https://kaun.city/india/projects/611716) | Ministry of Power | ₹8,146 Cr | ₹8,146 Cr | no change | unchanged 0 months | 7% |
-| [Construction of Permanent Campus of National Institute of Technology Arunachal Pradesh](https://kaun.city/india/projects/612898) | Department of Higher Education | ₹593 Cr | ₹593 Cr | no change | 24 months earlier | 80% |
+| [240MW Heo HE Project](https://kaun.city/india/projects/611698) | Ministry of Power | ₹1,939 Cr | ₹1,939 Cr | no change | 9 months later | 9% |
+| [186 MW Tato-I H E Project](https://kaun.city/india/projects/611699) | Ministry of Power | ₹1,750 Cr | ₹1,750 Cr | no change | 9 months later | 6% |
+| [700 MW Tato-II HE Project](https://kaun.city/india/projects/611716) | Ministry of Power | ₹8,146 Cr | ₹8,146 Cr | no change | 12 months later | 7% |
 
 [All central projects, ranked and filterable →](../projects.md) · [on kaun.city →](https://kaun.city/india/projects?state=12)
 
@@ -182,4 +181,4 @@ The 6 projects in Arunachal Pradesh furthest above sanctioned cost, as of the Se
 | MPLADS allocation and spend | [eSAKSHI (MoSPI)](https://mplads.gov.in) | eSAKSHI is the official source. Rows from Empowered Indian, where present, are labelled unofficial. |
 | Central projects ≥ ₹150 crore | [MoSPI Flash Report, Table 6 (PAIMANA)](https://www.mospi.gov.in) | Monthly, with a ~7–8 week publication lag. Published with a state column and nothing finer. |
 
-_Auto-generated on 2026-11-29 by [`scripts/generate-wiki/india-index.mjs`](https://github.com/kaun-city/kaun/blob/master/scripts/generate-wiki/india-index.mjs), reading the kaun.city Supabase tables with the public anon key. Refreshed weekly by the `refresh-india-wiki` workflow; if something looks wrong the source of truth is the database, so please [open an issue](https://github.com/kaun-city/kaun/issues/new) with the seat code and the correction._
+_Auto-generated on 2026-12-06 by [`scripts/generate-wiki/india-index.mjs`](https://github.com/kaun-city/kaun/blob/master/scripts/generate-wiki/india-index.mjs), reading the kaun.city Supabase tables with the public anon key. Refreshed weekly by the `refresh-india-wiki` workflow; if something looks wrong the source of truth is the database, so please [open an issue](https://github.com/kaun-city/kaun/issues/new) with the seat code and the correction._

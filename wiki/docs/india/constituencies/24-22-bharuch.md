@@ -97,7 +97,7 @@ average of them measures none of them.
 
 | Period | Sittings | Attended | Attendance | Questions | Debates | Private member bills | Committees |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| 20/07/2026 to 13/08/2026 | 19 | 15 | 79.0% | — | — | — | — |
+| 20/07/2026 to 13/08/2026; 30/11/2026 to 03/12/2026 | 23 | 18 | 78.3% | — | — | — | — |
 | 28/01/2026 to 02/04/2026; 16/04/2026 to 18/04/2026 | 30 | 29 | 96.7% | — | — | — | — |
 | 01/12/2025 to 19/12/2025 | 15 | 10 | 66.7% | — | — | — | — |
 | 21/07/2025 to 21/08/2025 | 21 | 20 | 95.2% | — | 5 | — | — |
@@ -126,16 +126,16 @@ row is present it is kept separate rather than merged, so every figure carries i
 
 MoSPI reports central projects **by state only**. These are the state's projects, not this constituency's — no district or constituency breakdown exists in the source, and Kaun does not guess one from a project's name.
 
-The 6 projects in Gujarat furthest above sanctioned cost, as of the Sep 2026 report.
+The 6 projects in Gujarat furthest above sanctioned cost, as of the Oct 2026 report.
 
 | Project | Ministry | Sanctioned | Latest cost | Overrun | Schedule | Progress |
 |---|---|---:|---:|---:|---|---:|
 | [Sardar Sarovar Project](https://kaun.city/india/projects/701372) | Department of Water Resources, River Development & GR | ₹20,718 Cr | ₹33,413 Cr | +₹12,694 Cr | 99 months later | 94% |
+| [Bhuj-Naliya 101.35 km with extension from Naliya to Vayor 24.65 km](https://kaun.city/india/projects/706758) | Ministry of Railways | ₹322 Cr | ₹2,369 Cr | +₹2,047 Cr | 58 months later | 80% |
 | [Vadodara Mumbai Expressway Kim to Ankleshwar Phase IA - Pkg V](https://kaun.city/india/projects/618463) | Ministry of Road Transport & Highways | ₹1,325 Cr | ₹2,807 Cr | +₹1,483 Cr | 62 months later | 91% |
 | [Barejadi Nandej Geratpur - Sanand - 4th line 38.20 km](https://kaun.city/india/projects/612072) | Ministry of Railways | ₹962 Cr | ₹2,403 Cr | +₹1,441 Cr | 16 months later | 25% |
-| [Bhuj-Naliya 101.35 km with extension from Naliya to Vayor 24.65 km](https://kaun.city/india/projects/706758) | Ministry of Railways | ₹322 Cr | ₹1,696 Cr | +₹1,374 Cr | 58 months later | 75% |
-| [National Maritime Heritage Complex [NMHC] Phase-I](https://kaun.city/india/projects/707215) | Ministry of Ports, Shipping and Waterways | ₹573 Cr | ₹1,238 Cr | +₹665 Cr | 2 months earlier | 82% |
-| [New BG line intersection 5 nos between Geratpur-Sanand & Botad-Ahmedabad 16.51 km PB29/NR/2022-23](https://kaun.city/india/projects/709813) | Ministry of Railways | ₹437 Cr | ₹1,067 Cr | +₹630 Cr | on original schedule | 22% |
+| [Miyagam-Karjan-Dabhoi-Samlaya 96.46 km- Gauge conversion with electrification](https://kaun.city/india/projects/705458) | Ministry of Railways | ₹484 Cr | ₹1,675 Cr | +₹1,191 Cr | on original schedule | 35% |
+| [National Maritime Heritage Complex [NMHC] Phase-I](https://kaun.city/india/projects/707215) | Ministry of Ports, Shipping and Waterways | ₹573 Cr | ₹1,238 Cr | +₹665 Cr | 2 months earlier | 83% |
 
 [All central projects, ranked and filterable →](../projects.md) · [on kaun.city →](https://kaun.city/india/projects?state=24)
 
@@ -153,4 +153,4 @@ The 6 projects in Gujarat furthest above sanctioned cost, as of the Sep 2026 rep
 | MPLADS allocation and spend | [eSAKSHI (MoSPI)](https://mplads.gov.in) | eSAKSHI is the official source. Rows from Empowered Indian, where present, are labelled unofficial. |
 | Central projects ≥ ₹150 crore | [MoSPI Flash Report, Table 6 (PAIMANA)](https://www.mospi.gov.in) | Monthly, with a ~7–8 week publication lag. Published with a state column and nothing finer. |
 
-_Auto-generated on 2026-11-29 by [`scripts/generate-wiki/india-index.mjs`](https://github.com/kaun-city/kaun/blob/master/scripts/generate-wiki/india-index.mjs), reading the kaun.city Supabase tables with the public anon key. Refreshed weekly by the `refresh-india-wiki` workflow; if something looks wrong the source of truth is the database, so please [open an issue](https://github.com/kaun-city/kaun/issues/new) with the seat code and the correction._
+_Auto-generated on 2026-12-06 by [`scripts/generate-wiki/india-index.mjs`](https://github.com/kaun-city/kaun/blob/master/scripts/generate-wiki/india-index.mjs), reading the kaun.city Supabase tables with the public anon key. Refreshed weekly by the `refresh-india-wiki` workflow; if something looks wrong the source of truth is the database, so please [open an issue](https://github.com/kaun-city/kaun/issues/new) with the seat code and the correction._
