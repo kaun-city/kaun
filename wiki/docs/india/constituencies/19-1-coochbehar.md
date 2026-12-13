@@ -101,6 +101,7 @@ average of them measures none of them.
 | 20/07/2026 to 13/08/2026; 30/11/2026 to 03/12/2026 | 23 | 16 | 69.6% | — | — | — | — |
 | 28/01/2026 to 02/04/2026; 16/04/2026 to 18/04/2026 | 30 | 8 | 26.7% | — | — | — | — |
 | 01/12/2025 to 19/12/2025 | 15 | 13 | 86.7% | — | — | — | — |
+| 21/07/2025 to 21/08/2025 | 21 | 13 | 61.9% | — | 1 | — | — |
 | 31/01/2025 to 13/02/2025; 10/03/2025 to 04/04/2025 | 26 | 7 | 26.9% | — | — | — | — |
 | 25/11/2024 to 20/12/2024 | 20 | 10 | 50.0% | — | — | — | — |
 | 22/07/2024 to 09/08/2024 | 16 | 10 | 62.5% | — | 1 | — | — |
@@ -115,7 +116,7 @@ _A dash is a value the source does not record. It is never a zero._
 
 | Source | Allocated | Spent | Unspent | Utilization | Works recommended | Sanctioned | Completed | As of |
 |---|---:|---:|---:|---:|---:|---:|---:|---|
-| eSAKSHI (official) | ₹16.86 Cr | ₹3.67 Cr | ₹13.19 Cr | 21.8% | 178 | 91 | 35 | 2026-11-06 |
+| eSAKSHI (official) | ₹16.86 Cr | ₹3.82 Cr | ₹13.04 Cr | 22.6% | 179 | 91 | 35 | 2026-12-06 |
 
 _eSAKSHI is the official MPLADS portal and reports aggregates only. Where a second, unofficial
 row is present it is kept separate rather than merged, so every figure carries its own provenance._
@@ -153,4 +154,4 @@ The 6 projects in West Bengal furthest above sanctioned cost, as of the Oct 2026
 | MPLADS allocation and spend | [eSAKSHI (MoSPI)](https://mplads.gov.in) | eSAKSHI is the official source. Rows from Empowered Indian, where present, are labelled unofficial. |
 | Central projects ≥ ₹150 crore | [MoSPI Flash Report, Table 6 (PAIMANA)](https://www.mospi.gov.in) | Monthly, with a ~7–8 week publication lag. Published with a state column and nothing finer. |
 
-_Auto-generated on 2026-12-06 by [`scripts/generate-wiki/india-index.mjs`](https://github.com/kaun-city/kaun/blob/master/scripts/generate-wiki/india-index.mjs), reading the kaun.city Supabase tables with the public anon key. Refreshed weekly by the `refresh-india-wiki` workflow; if something looks wrong the source of truth is the database, so please [open an issue](https://github.com/kaun-city/kaun/issues/new) with the seat code and the correction._
+_Auto-generated on 2026-12-13 by [`scripts/generate-wiki/india-index.mjs`](https://github.com/kaun-city/kaun/blob/master/scripts/generate-wiki/india-index.mjs), reading the kaun.city Supabase tables with the public anon key. Refreshed weekly by the `refresh-india-wiki` workflow; if something looks wrong the source of truth is the database, so please [open an issue](https://github.com/kaun-city/kaun/issues/new) with the seat code and the correction._

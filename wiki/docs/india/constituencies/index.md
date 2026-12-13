@@ -1,6 +1,6 @@
 # Constituencies — India (Lok Sabha, 543)
 
-_Auto-generated on 2026-12-06 by [`scripts/generate-wiki/india-index.mjs`](https://github.com/kaun-city/kaun/blob/master/scripts/generate-wiki/india-index.mjs), reading the kaun.city Supabase tables with the public anon key. Refreshed weekly by the `refresh-india-wiki` workflow; if something looks wrong the source of truth is the database, so please [open an issue](https://github.com/kaun-city/kaun/issues/new) with the seat code and the correction._
+_Auto-generated on 2026-12-13 by [`scripts/generate-wiki/india-index.mjs`](https://github.com/kaun-city/kaun/blob/master/scripts/generate-wiki/india-index.mjs), reading the kaun.city Supabase tables with the public anon key. Refreshed weekly by the `refresh-india-wiki` workflow; if something looks wrong the source of truth is the database, so please [open an issue](https://github.com/kaun-city/kaun/issues/new) with the seat code and the correction._
 
 Every Lok Sabha seat gets a page here: who holds it, which assembly segments and districts
 it is made of, what its MP has declared, and what Parliament records of their work. Each seat
@@ -50,7 +50,7 @@ A seat shows no MP for one of two reasons, and they are different reasons:
   happened. Kaun keeps the predecessor's row and names them on the seat page, but never presents
   them as the current MP.
 - **Not matched** — the roster holds an MP whose constituency name has not yet been resolved to a
-  seat code. 20 sitting MPs (Rajmohan Unnithan — "Kasaragod"; Kodikunnil Suresh — "Mavelikkara"; Hibi Eden — "Ernakulam"; Shashi Tharoor — "Thiruvananthapuram"; K C Venugopal — "Alappuzha"; M P Abdussamad Samadani — "Ponnani"; K Sudhakaran — "Kannur"; E T Mohammed Basheer — "Malappuram"; K Radhakrishnan — "Alathur"; M K Raghavan — "Kozhikode"; K. Francis George — "Kottayam"; Suresh Gopi — "Thrissur"; V K Sreekandan — "Palakkad"; Adoor Prakash — "Attingal"; Shafi Parambil — "Vadakara"; N K Premachandran — "Kollam"; Anto Antony — "Pathanamthitta"; Dean Kuriakose — "Idukki"; Priyanka Gandhi Vadra — "Wayanad"; Benny Behanan — "Chalakudy") were awaiting a reviewed alias row when this page was generated. Names resolve through a reviewed alias table and exact
+  seat code. 20 sitting MPs (K. Francis George — "Kottayam"; M P Abdussamad Samadani — "Ponnani"; N K Premachandran — "Kollam"; Shashi Tharoor — "Thiruvananthapuram"; M K Raghavan — "Kozhikode"; Kodikunnil Suresh — "Mavelikkara"; K Sudhakaran — "Kannur"; Rajmohan Unnithan — "Kasaragod"; Priyanka Gandhi Vadra — "Wayanad"; Dean Kuriakose — "Idukki"; Adoor Prakash — "Attingal"; Benny Behanan — "Chalakudy"; E T Mohammed Basheer — "Malappuram"; K C Venugopal — "Alappuzha"; Anto Antony — "Pathanamthitta"; Shafi Parambil — "Vadakara"; Hibi Eden — "Ernakulam"; V K Sreekandan — "Palakkad"; K Radhakrishnan — "Alathur"; Suresh Gopi — "Thrissur") were awaiting a reviewed alias row when this page was generated. Names resolve through a reviewed alias table and exact
   normalized matching only — never by similarity — so an unresolved name stays visibly
   unresolved instead of being guessed onto a seat.
 
