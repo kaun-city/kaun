@@ -87,12 +87,11 @@ average of them measures none of them.
 | 20/07/2026 to 13/08/2026; 30/11/2026 to 03/12/2026 | 23 | 21 | 91.3% | — | — | — | — |
 | 01/12/2025 to 19/12/2025 | 15 | 15 | 100.0% | — | — | — | — |
 | 21/07/2025 to 21/08/2025 | 21 | 18 | 85.7% | — | 10 | — | — |
-| 21/07/2025 to 21/08/2025 | 21 | 18 | 85.7% | — | 10 | — | — |
 | 31/01/2025 to 13/02/2025; 10/03/2025 to 04/04/2025 | 26 | 25 | 96.2% | — | 227 | — | — |
 | 25/11/2024 to 20/12/2024 | 20 | 19 | 95.0% | — | 73 | — | — |
 | 22/07/2024 to 09/08/2024 | 16 | 15 | 93.8% | — | 23 | — | — |
 | 24/06/2024 to 02/07/2024 | 8 | 7 | 87.5% | — | 172 | — | — |
-| Term to date (Third Term) | — | — | 96.8% | 141 | 43 | 6 | — |
+| Term to date (Third Term) | — | — | 96.2% | 141 | 44 | 6 | — |
 
 _A dash is a value the source does not record. It is never a zero._
 
@@ -130,4 +129,4 @@ pending, or this state has no projects in the latest report Kaun holds.
 | Attendance, questions, debates | [PRS Legislative Research MP Track and sansad.in](https://prsindia.org/mptrack) | Ministers and the Speaker are excluded by the source itself; see the note above. |
 | MPLADS allocation and spend | [eSAKSHI (MoSPI)](https://mplads.gov.in) | eSAKSHI is the official source. Rows from Empowered Indian, where present, are labelled unofficial. |
 
-_Auto-generated on 2026-12-13 by [`scripts/generate-wiki/india-index.mjs`](https://github.com/kaun-city/kaun/blob/master/scripts/generate-wiki/india-index.mjs), reading the kaun.city Supabase tables with the public anon key. Refreshed weekly by the `refresh-india-wiki` workflow; if something looks wrong the source of truth is the database, so please [open an issue](https://github.com/kaun-city/kaun/issues/new) with the seat code and the correction._
+_Auto-generated on 2026-12-20 by [`scripts/generate-wiki/india-index.mjs`](https://github.com/kaun-city/kaun/blob/master/scripts/generate-wiki/india-index.mjs), reading the kaun.city Supabase tables with the public anon key. Refreshed weekly by the `refresh-india-wiki` workflow; if something looks wrong the source of truth is the database, so please [open an issue](https://github.com/kaun-city/kaun/issues/new) with the seat code and the correction._

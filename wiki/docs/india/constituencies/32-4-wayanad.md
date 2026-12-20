@@ -52,49 +52,48 @@ geometry disagree the order's text is the fixed point — the published AC bound
 
 ## Who holds this seat
 
-**No MP is linked to this seat.** Either the roster has not been loaded, or it holds a member
-whose constituency name has not yet been resolved to this seat code.
+**Priyanka Gandhi Vadra** (Indian National Congress) holds this seat.
 
-20 sitting members were awaiting a reviewed alias row when this page was generated. Kaun resolves a source's constituency label to a seat through a
-reviewed alias table and exact normalized matching only — never by similarity — so an
-unresolved name stays visibly unresolved rather than being guessed onto a seat. Matching
-"Mahbubnagar" to "Mahabubnagar" automatically is exactly the error this refuses to make.
+| Field | Value |
+|---|---|
+| Name | Priyanka Gandhi Vadra |
+| Party | Indian National Congress (INC) |
+| Term | LS18 |
+| Status | Sitting |
+| Terms served | 1 |
+| Age | 54 |
+| Gender | Female |
+| Profession | Politician; Home Maker |
+| Official profile | [sansad.in](https://sansad.in/ls/members/biography/5836) |
+
 
 ---
 
 ## Declared record
 
-From the winning candidate's Election Commission nomination affidavit. **Self-declared** — Kaun
-reproduces the declaration, it does not verify it.
-
-| Declared | Value |
-|---|---|
-| Election | LokSabha2024 |
-| Candidate as named on the affidavit | Rahul Gandhi |
-| Pending criminal cases | ⚠ 18 |
-| Total assets | ₹20.40 Cr |
-| Liabilities | ₹49.79 L |
-| Education | Post Graduate — M.Phil. (Development Studies) from Trinity College, University of Cambridge in 1995 |
-| Profession (self-declared) | Member of Parliament |
-| Age at nomination | 53 |
-| Affidavit source | [myneta.info](https://myneta.info/LokSabha2024/candidate.php?candidate_id=2195) |
-
-!!! warning "A pending case is an accusation, not a conviction"
-    These are cases the candidate declared as pending against them when filing nomination.
-    Indian law presumes innocence until conviction, and a count says nothing about the
-    seriousness of the charges or who brought them.
-
+**No affidavit on record for this member.** They won the seat at a by-election. The seat's
+Lok Sabha 2024 nomination affidavit was filed by the previous member, so it describes them and is
+not reproduced here. By-election affidavits are not loaded yet.
 
 ---
 
 ## In Parliament
 
-**Parliamentary activity has not been loaded for this seat yet.** The attendance, questions and
-debate figures come from PRS MP Track and sansad.in on a separate cadence to the roster; this
-section fills in on the next refresh once that pipeline has run.
+Components, not a score. Kaun publishes what Parliament records and does not compose it into a
+single ranking — attendance, questions and debates measure different things and a weighted
+average of them measures none of them.
 
-Nothing here is a zero. An absent figure is absent, and Kaun will not render it as 0 —
-that is the difference between "not recorded" and "did nothing".
+| Period | Sittings | Attended | Attendance | Questions | Debates | Private member bills | Committees |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| 20/07/2026 to 13/08/2026; 30/11/2026 to 03/12/2026 | 23 | 21 | 91.3% | — | — | — | — |
+| 01/12/2025 to 19/12/2025 | 15 | 14 | 93.3% | — | — | — | — |
+| 21/07/2025 to 21/08/2025 | 21 | 19 | 90.5% | — | 31 | — | — |
+| 21/07/2025 to 21/08/2025 | 21 | 19 | 90.5% | — | 31 | — | — |
+| 31/01/2025 to 13/02/2025; 10/03/2025 to 04/04/2025 | 26 | 19 | 73.1% | — | 1 | — | — |
+| 25/11/2024 to 20/12/2024 | 20 | 17 | 85.0% | — | 37 | — | — |
+| Term to date (First Term) | — | — | 84.4% | 47 | 11 | 0 | — |
+
+_A dash is a value the source does not record. It is never a zero._
 
 ---
 
@@ -134,8 +133,9 @@ The 6 projects in Kerala furthest above sanctioned cost, as of the Oct 2026 repo
 |---|---|---|
 | Seat identity and boundaries (543) | [DataMeet + shijithpk 2024 supplement](https://github.com/datameet/maps/tree/master/parliamentary-constituencies) | 2008 delimitation, with the 2022 J&K and 2023 Assam orders applied. Assam, J&K and Ladakh outlines were re-georeferenced from ECI press-note PDFs and are not survey-grade. |
 | Assembly segments and districts (crosswalk `2008do+2023as+2022jk-2026.07`) | [Kaun, from ECI Delimitation Orders 2008 / 2022-J&K / 2023-Assam](../pc-crosswalk.md) | Table B of the order in force for each state, parsed and then independently verified against AC/PC/district polygons. |
-| Criminal cases, assets, education | [ECI nomination affidavits via myneta.info (ADR)](https://myneta.info) | Self-declared by the candidate. Kaun reproduces the declaration; it does not verify it. |
+| MP roster — 18th Lok Sabha | [sansad.in (Lok Sabha Secretariat)](https://sansad.in) | sansad.in publishes constituency names with no seat number. Names resolve to a `pc_code` through an alias table and exact normalized matching only — never by similarity. |
+| Attendance, questions, debates | [PRS Legislative Research MP Track and sansad.in](https://prsindia.org/mptrack) | Ministers and the Speaker are excluded by the source itself; see the note above. |
 | MPLADS allocation and spend | [eSAKSHI (MoSPI)](https://mplads.gov.in) | eSAKSHI is the official source. Rows from Empowered Indian, where present, are labelled unofficial. |
 | Central projects ≥ ₹150 crore | [MoSPI Flash Report, Table 6 (PAIMANA)](https://www.mospi.gov.in) | Monthly, with a ~7–8 week publication lag. Published with a state column and nothing finer. |
 
-_Auto-generated on 2026-12-13 by [`scripts/generate-wiki/india-index.mjs`](https://github.com/kaun-city/kaun/blob/master/scripts/generate-wiki/india-index.mjs), reading the kaun.city Supabase tables with the public anon key. Refreshed weekly by the `refresh-india-wiki` workflow; if something looks wrong the source of truth is the database, so please [open an issue](https://github.com/kaun-city/kaun/issues/new) with the seat code and the correction._
+_Auto-generated on 2026-12-20 by [`scripts/generate-wiki/india-index.mjs`](https://github.com/kaun-city/kaun/blob/master/scripts/generate-wiki/india-index.mjs), reading the kaun.city Supabase tables with the public anon key. Refreshed weekly by the `refresh-india-wiki` workflow; if something looks wrong the source of truth is the database, so please [open an issue](https://github.com/kaun-city/kaun/issues/new) with the seat code and the correction._

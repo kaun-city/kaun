@@ -105,7 +105,7 @@ average of them measures none of them.
 | 25/11/2024 to 20/12/2024 | 20 | 0 | 0.0% | — | — | — | — |
 | 22/07/2024 to 09/08/2024 | 16 | 2 | 12.5% | — | — | — | — |
 | 24/06/2024 to 02/07/2024 | 8 | 1 | 12.5% | — | — | — | — |
-| Term to date (Third Term) | — | — | 7.8% | 97 | 0 | 0 | — |
+| Term to date (Third Term) | — | — | 8.9% | 97 | 0 | 0 | — |
 
 _A dash is a value the source does not record. It is never a zero._
 
@@ -153,4 +153,4 @@ The 6 projects in West Bengal furthest above sanctioned cost, as of the Oct 2026
 | MPLADS allocation and spend | [eSAKSHI (MoSPI)](https://mplads.gov.in) | eSAKSHI is the official source. Rows from Empowered Indian, where present, are labelled unofficial. |
 | Central projects ≥ ₹150 crore | [MoSPI Flash Report, Table 6 (PAIMANA)](https://www.mospi.gov.in) | Monthly, with a ~7–8 week publication lag. Published with a state column and nothing finer. |
 
-_Auto-generated on 2026-12-13 by [`scripts/generate-wiki/india-index.mjs`](https://github.com/kaun-city/kaun/blob/master/scripts/generate-wiki/india-index.mjs), reading the kaun.city Supabase tables with the public anon key. Refreshed weekly by the `refresh-india-wiki` workflow; if something looks wrong the source of truth is the database, so please [open an issue](https://github.com/kaun-city/kaun/issues/new) with the seat code and the correction._
+_Auto-generated on 2026-12-20 by [`scripts/generate-wiki/india-index.mjs`](https://github.com/kaun-city/kaun/blob/master/scripts/generate-wiki/india-index.mjs), reading the kaun.city Supabase tables with the public anon key. Refreshed weekly by the `refresh-india-wiki` workflow; if something looks wrong the source of truth is the database, so please [open an issue](https://github.com/kaun-city/kaun/issues/new) with the seat code and the correction._

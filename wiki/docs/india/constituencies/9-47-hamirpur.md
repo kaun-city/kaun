@@ -103,7 +103,7 @@ average of them measures none of them.
 | 25/11/2024 to 20/12/2024 | 20 | 12 | 60.0% | — | — | — | — |
 | 22/07/2024 to 09/08/2024 | 16 | 13 | 81.3% | — | — | — | — |
 | 24/06/2024 to 02/07/2024 | 8 | 3 | 37.5% | — | — | — | — |
-| Term to date (Fifth Term) | — | — | 63.0% | 23 | 5 | 0 | — |
+| Term to date (Fifth Term) | — | — | 63.1% | 23 | 5 | 0 | — |
 
 _A dash is a value the source does not record. It is never a zero._
 
@@ -147,4 +147,4 @@ The 6 projects in Uttar Pradesh furthest above sanctioned cost, as of the Oct 20
 | Attendance, questions, debates | [PRS Legislative Research MP Track and sansad.in](https://prsindia.org/mptrack) | Ministers and the Speaker are excluded by the source itself; see the note above. |
 | Central projects ≥ ₹150 crore | [MoSPI Flash Report, Table 6 (PAIMANA)](https://www.mospi.gov.in) | Monthly, with a ~7–8 week publication lag. Published with a state column and nothing finer. |
 
-_Auto-generated on 2026-12-13 by [`scripts/generate-wiki/india-index.mjs`](https://github.com/kaun-city/kaun/blob/master/scripts/generate-wiki/india-index.mjs), reading the kaun.city Supabase tables with the public anon key. Refreshed weekly by the `refresh-india-wiki` workflow; if something looks wrong the source of truth is the database, so please [open an issue](https://github.com/kaun-city/kaun/issues/new) with the seat code and the correction._
+_Auto-generated on 2026-12-20 by [`scripts/generate-wiki/india-index.mjs`](https://github.com/kaun-city/kaun/blob/master/scripts/generate-wiki/india-index.mjs), reading the kaun.city Supabase tables with the public anon key. Refreshed weekly by the `refresh-india-wiki` workflow; if something looks wrong the source of truth is the database, so please [open an issue](https://github.com/kaun-city/kaun/issues/new) with the seat code and the correction._
