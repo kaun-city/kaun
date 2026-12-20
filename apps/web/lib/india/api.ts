@@ -73,17 +73,22 @@ function cachedQuery<T = unknown>(
 const PAGE_ROWS = 1000
 
 /**
- * Read every row of a query in PAGE_ROWS pages. A single request silently
+ * Read a complete query, or stop once a filtered window fills. A single request silently
  * stops at 1,000 rows, which made the all-India tracker count 1,000 of 2,033
  * ongoing projects and the state list undercount (Telangana showed 10 of 72).
  * `params.order` must give a stable order.
  */
-async function cachedQueryAll<T = unknown>(table: string, params: Record<string, string>): Promise<T[]> {
+async function cachedQueryAll<T>(
+  table: string, params: Record<string, string>,
+  window?: { keep: (row: T) => boolean; limit: number },
+): Promise<T[]> {
+  const size = window ? Math.min(PAGE_ROWS, window.limit) : PAGE_ROWS
   const rows: T[] = []
-  for (let offset = 0; offset < 100 * PAGE_ROWS; offset += PAGE_ROWS) {
-    const page = await cachedQuery<T>(table, { ...params, limit: String(PAGE_ROWS), offset: String(offset) })
-    rows.push(...page)
-    if (page.length < PAGE_ROWS) break
+  for (let offset = 0; offset < 100 * PAGE_ROWS; offset += size) {
+    const page = await cachedQuery<T>(table, { ...params, limit: String(size), offset: String(offset) })
+    rows.push(...(window ? page.filter(window.keep) : page))
+    if (window && rows.length >= window.limit) return rows.slice(0, window.limit)
+    if (page.length < size) break
   }
   return rows
 }
@@ -197,30 +202,31 @@ const SORT_ORDER: Record<TrackerSort, string> = {
   stale: "cost_overrun_cr.desc.nullslast",
 }
 
-/**
- * v_in_central_project_changes computes the month-over-month diff in Postgres
- * (LAG per project_code). This reads the latest month's row per project and
- * joins it to project identity.
- *
- * FOUR ROUND TRIPS, NOT A JOIN. PostgREST can only embed across a declared
- * foreign key and a view has none, so identity and change rows are fetched
- * separately and folded here. The alternative — a database function — is a
- * schema change, and the schema is a sibling PR's to own.
- */
-export async function fetchTrackedProjects(opts: {
-  stCode?: number | null
-  sort?: TrackerSort
-  limit?: number
-} = {}): Promise<{ rows: TrackedProject[]; reportMonth: string | null; total: number }> {
-  const sort = opts.sort ?? "cost_overrun"
-  const limit = opts.limit ?? TRACKER_LIMIT
+type ProjectIndexRow = Pick<CentralProject, "project_code" | "st_code" | "state_raw">
+
+/** The state menu needs the full index. Reuse it for national membership and totals. */
+export async function fetchTrackerPage(opts: { stCode?: number | null; sort?: TrackerSort }) {
+  const index = isFixtureMode()
+    ? Promise.resolve(FIXTURE_PROJECTS)
+    : cachedQueryAll<ProjectIndexRow>("in_central_projects", {
+      is_ongoing: "eq.true", select: "st_code,state_raw,project_code", order: "project_code.asc",
+    })
+  const scope = opts.stCode == null ? { index } : { stCode: opts.stCode }
+  const [projects, all] = await Promise.all([fetchTrackedProjects(scope, opts.sort), index])
+  return { ...projects, states: projectStates(all) }
+}
+
+async function fetchTrackedProjects(
+  scope: { stCode: number } | { index: Promise<ProjectIndexRow[]> },
+  sort: TrackerSort = "cost_overrun", limit = TRACKER_LIMIT,
+): Promise<{ rows: TrackedProject[]; reportMonth: string | null; total: number }> {
   const reportMonth = await fetchLatestReportMonth()
   if (!reportMonth) return { rows: [], reportMonth: null, total: 0 }
 
   if (isFixtureMode()) {
-    const projects = opts.stCode == null
-      ? FIXTURE_PROJECTS
-      : FIXTURE_PROJECTS.filter(p => p.st_code === opts.stCode)
+    const projects = "stCode" in scope
+      ? FIXTURE_PROJECTS.filter(p => p.st_code === scope.stCode)
+      : FIXTURE_PROJECTS
     const codes = new Set(projects.map(p => p.project_code))
     const changes = changesFromSnapshots(FIXTURE_SNAPSHOTS.filter(s => codes.has(s.project_code)))
     const rows = foldTracked(
@@ -232,46 +238,51 @@ export async function fetchTrackedProjects(opts: {
     return { rows: sortTracked(rows, sort).slice(0, limit), reportMonth, total: projects.length }
   }
 
-  // 1. project identity for the selected scope
-  const identityParams: Record<string, string> = {
-    select: PROJ_COLS, is_ongoing: "eq.true", order: "project_code.asc",
-  }
-  if (opts.stCode != null) identityParams["st_code"] = `eq.${opts.stCode}`
-  const projects = await cachedQueryAll<CentralProject>("in_central_projects", identityParams)
-  if (projects.length === 0) return { rows: [], reportMonth, total: 0 }
-
-  // 2. latest month's change row for those projects, ordered by the metric.
-  //    A state's code list is short enough for an in.() filter; all of India's
-  //    ~2,000 codes would overflow the request URL, so that scope reads the
-  //    ordered month and keeps rows for ongoing projects.
+  let projects: CentralProject[] | undefined
   let latest: CentralProjectChange[]
-  if (opts.stCode != null) {
+  let total: number
+  if ("stCode" in scope) {
+    projects = await cachedQueryAll<CentralProject>("in_central_projects", {
+      select: PROJ_COLS, is_ongoing: "eq.true", order: "project_code.asc", st_code: `eq.${scope.stCode}`,
+    })
+    total = projects.length
+    if (!total) return { rows: [], reportMonth, total }
     const codeList = `(${projects.map(p => p.project_code).join(",")})`
     latest = await cachedQuery<CentralProjectChange>("v_in_central_project_changes", {
       report_month: `eq.${reportMonth}`, project_code: `in.${codeList}`,
       select: CHANGE_COLS, order: SORT_ORDER[sort], limit: String(limit),
     })
   } else {
-    const ongoing = new Set(projects.map(p => p.project_code))
-    const ordered = await cachedQueryAll<CentralProjectChange>("v_in_central_project_changes", {
+    const index = await scope.index
+    total = index.length
+    if (!total) return { rows: [], reportMonth, total }
+    // The report can include projects that are no longer ongoing. Continue
+    // across page boundaries until the original ranked window fills. The stale
+    // sort still ranks that same cost-overrun window after loading history.
+    const ongoing = new Set(index.map(p => p.project_code))
+    latest = await cachedQueryAll<CentralProjectChange>("v_in_central_project_changes", {
       report_month: `eq.${reportMonth}`, select: CHANGE_COLS, order: `${SORT_ORDER[sort]},project_code.asc`,
-    })
-    latest = ordered.filter(row => ongoing.has(row.project_code)).slice(0, limit)
+    }, { keep: row => ongoing.has(row.project_code), limit })
   }
+  if (!latest.length) return { rows: [], reportMonth, total }
 
-  // 3. every month in which those projects actually moved, for "months since
-  //    last change". Only the two boolean flags are filtered on, so this stays
-  //    a small result even over a long history.
-  const windowCodes = `(${latest.map(r => r.project_code).join(",")})`
-  const moved = latest.length === 0 ? [] : await cachedQuery<CentralProjectChange>("v_in_central_project_changes", {
-    project_code: `in.${windowCodes}`,
-    or: "(cost_revised.is.true,schedule_changed.is.true)",
-    select: "project_code,report_month,cost_revised,schedule_changed",
-    order: "report_month.desc",
-  })
+  // Only load the wide identity records for the national rows actually shown.
+  // A state query already supplied them. Both reads use the same bounded list.
+  const windowCodes = `in.(${latest.map(r => r.project_code).join(",")})`
+  const [identity, moved] = await Promise.all([
+    projects ?? cachedQuery<CentralProject>("in_central_projects", {
+      project_code: windowCodes, is_ongoing: "eq.true", select: PROJ_COLS,
+    }),
+    cachedQuery<CentralProjectChange>("v_in_central_project_changes", {
+      project_code: windowCodes,
+      or: "(cost_revised.is.true,schedule_changed.is.true)",
+      select: "project_code,report_month,cost_revised,schedule_changed",
+      order: "report_month.desc",
+    }),
+  ])
 
-  const rows = foldTracked(projects, latest, moved, reportMonth)
-  return { rows: sortTracked(rows, sort), reportMonth, total: projects.length }
+  const rows = foldTracked(identity, latest, moved, reportMonth)
+  return { rows: sortTracked(rows, sort), reportMonth, total }
 }
 
 /**
@@ -290,7 +301,7 @@ export async function fetchTrackedProjects(opts: {
 export async function fetchProjectsForConstituency(
   stCode: number, limit = PC_PROJECTS_LIMIT,
 ): Promise<{ rows: TrackedProject[]; reportMonth: string | null; total: number }> {
-  return await fetchTrackedProjects({ stCode, sort: "cost_overrun", limit })
+  return await fetchTrackedProjects({ stCode }, "cost_overrun", limit)
 }
 
 // ---------------------------------------------------------------------------
@@ -432,20 +443,7 @@ export async function fetchConstituencyProfile(pcCode: string): Promise<Constitu
   }
 }
 
-/**
- * States that have central projects, with counts, for the tracker's filter.
- *
- * PostgREST has no DISTINCT, so this reads the two identity columns for every
- * ongoing project and counts here. ~2,000 two-field rows; it runs on the
- * server, once per page render.
- */
-export async function fetchProjectStates(): Promise<Array<{ st_code: number; name: string; count: number }>> {
-  const rows = isFixtureMode()
-    ? FIXTURE_PROJECTS.map(p => ({ st_code: p.st_code, state_raw: p.state_raw }))
-    : await cachedQueryAll<{ st_code: number | null; state_raw: string | null }>("in_central_projects", {
-      is_ongoing: "eq.true", select: "st_code,state_raw,project_code", order: "project_code.asc",
-    })
-
+function projectStates(rows: ProjectIndexRow[]) {
   const byState = new Map<number, { st_code: number; name: string; count: number }>()
   for (const r of rows) {
     // Multi-state projects carry a null st_code by design; they belong to no
