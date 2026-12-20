@@ -60,14 +60,16 @@ export function healthNotice(health: string, stale: string[], problems: Problems
   const state = JSON.stringify({ health, stale: [...stale].sort(), refresh: problems })
   const healthy = health === "healthy" && !lines.length && !stale.length
   const quiet = state === lastState || (!lastState && healthy)
+  const needsCheck = health !== "healthy" || stale.length > 0 || Object.values(problems).includes("unknown")
+  const manual = problems["trade-licenses"] === "failed"
   const message = healthy ? "✅ Kaun checks are healthy again. No action needed." : [
     "⚠️ Kaun maintenance",
     health !== "healthy" ? "Site health — " + health : "",
     stale.length ? "Overdue daily jobs — " + stale.join(", ") : "",
     ...lines,
-    health === "healthy" && !stale.length && !Object.values(problems).includes("unknown")
-      ? "The site is up. No manual rerun needed. Check the source if this persists."
-      : "Please check site availability and the maintenance run.",
+    needsCheck ? "Please check site availability and the maintenance run." : "",
+    manual ? "Please review the failed trade archive import. It has no scheduled retry." : "",
+    !needsCheck && !manual ? "The site is up. No manual rerun needed. Check the source if this persists." : "",
     "https://github.com/kaun-city/kaun/actions",
   ].filter(Boolean).join("\n")
   return { state, message: quiet ? null : message }

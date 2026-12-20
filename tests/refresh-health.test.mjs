@@ -74,3 +74,9 @@ test("the maintenance runner reports partial roster data and API outages without
   await import("../scripts/kaun-maintenance.mjs")
   assert.deepEqual(notice, { mode: "health", pulse: "unknown", ifms: "failed", kppp: "overdue", "india-roster": "review" })
 })
+
+test("a failed archive import needs manual attention even when the site is up", () => {
+  const { message } = healthNotice("healthy", [], { "trade-licenses": "failed" })
+  assert.match(message, /no scheduled retry/)
+  assert.doesNotMatch(message, /No manual rerun/)
+})
