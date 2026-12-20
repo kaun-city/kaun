@@ -65,7 +65,7 @@ geometry disagree the order's text is the fixed point — the published AC bound
 | Terms served | 3 |
 | Age | 56 |
 | Gender | Male |
-| Profession | Industrialist; Philanthropist and Social Worker, Pilot, SPORTSPERSON |
+| Profession | Industrialist; Philanthropist and Social Worker, Pilot, Sportsperson |
 | Official profile | [sansad.in](https://sansad.in/ls/members/biography/4041) |
 
 
@@ -106,13 +106,13 @@ average of them measures none of them.
 |---|---:|---:|---:|---:|---:|---:|---:|
 | 20/07/2026 to 13/08/2026; 30/11/2026 to 03/12/2026 | 23 | 19 | 82.6% | — | — | — | — |
 | 28/01/2026 to 02/04/2026; 16/04/2026 to 18/04/2026 | 30 | 27 | 90.0% | — | — | — | — |
-| 28/01/2026 to 02/04/2026; 16/04/2026 to 18/04/2026 | 30 | 27 | 90.0% | — | — | — | — |
 | 01/12/2025 to 19/12/2025 | 15 | 13 | 86.7% | — | — | — | — |
+| 21/07/2025 to 21/08/2025 | 21 | 17 | 81.0% | — | 3 | — | — |
 | 31/01/2025 to 13/02/2025; 10/03/2025 to 04/04/2025 | 26 | 23 | 88.5% | — | 545 | — | — |
 | 25/11/2024 to 20/12/2024 | 20 | 9 | 45.0% | — | 126 | — | — |
 | 22/07/2024 to 09/08/2024 | 16 | 12 | 75.0% | — | 69 | — | — |
 | 24/06/2024 to 02/07/2024 | 8 | 6 | 75.0% | — | — | — | — |
-| Term to date (Third Term) | — | — | 79.9% | 123 | 27 | 0 | — |
+| Term to date (Third Term) | — | — | 80.3% | 123 | 27 | 0 | — |
 
 _A dash is a value the source does not record. It is never a zero._
 
@@ -160,4 +160,4 @@ The 6 projects in Haryana furthest above sanctioned cost, as of the Oct 2026 rep
 | MPLADS allocation and spend | [eSAKSHI (MoSPI)](https://mplads.gov.in) | eSAKSHI is the official source. Rows from Empowered Indian, where present, are labelled unofficial. |
 | Central projects ≥ ₹150 crore | [MoSPI Flash Report, Table 6 (PAIMANA)](https://www.mospi.gov.in) | Monthly, with a ~7–8 week publication lag. Published with a state column and nothing finer. |
 
-_Auto-generated on 2026-12-13 by [`scripts/generate-wiki/india-index.mjs`](https://github.com/kaun-city/kaun/blob/master/scripts/generate-wiki/india-index.mjs), reading the kaun.city Supabase tables with the public anon key. Refreshed weekly by the `refresh-india-wiki` workflow; if something looks wrong the source of truth is the database, so please [open an issue](https://github.com/kaun-city/kaun/issues/new) with the seat code and the correction._
+_Auto-generated on 2026-12-20 by [`scripts/generate-wiki/india-index.mjs`](https://github.com/kaun-city/kaun/blob/master/scripts/generate-wiki/india-index.mjs), reading the kaun.city Supabase tables with the public anon key. Refreshed weekly by the `refresh-india-wiki` workflow; if something looks wrong the source of truth is the database, so please [open an issue](https://github.com/kaun-city/kaun/issues/new) with the seat code and the correction._

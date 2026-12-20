@@ -61,7 +61,7 @@ geometry disagree the order's text is the fixed point — the published AC bound
 | Terms served | 4 |
 | Age | 76 |
 | Gender | Male |
-| Profession | Advocate; EDUCATIONIST |
+| Profession | Advocate; Educationist |
 | Official profile | [sansad.in](https://sansad.in/ls/members/biography/4295) |
 
 
@@ -108,7 +108,7 @@ average of them measures none of them.
 | 25/11/2024 to 20/12/2024 | 20 | 20 | 100.0% | — | 312 | — | — |
 | 22/07/2024 to 09/08/2024 | 16 | 15 | 93.8% | — | 561 | — | — |
 | 24/06/2024 to 02/07/2024 | 8 | 7 | 87.5% | — | 150 | — | — |
-| Term to date (Fourth Term) | — | — | 100.0% | 198 | 131 | 3 | — |
+| Term to date (Fourth Term) | — | — | 100.0% | 198 | 132 | 3 | — |
 
 _A dash is a value the source does not record. It is never a zero._
 
@@ -156,4 +156,4 @@ The 6 projects in Uttar Pradesh furthest above sanctioned cost, as of the Oct 20
 | MPLADS allocation and spend | [eSAKSHI (MoSPI)](https://mplads.gov.in) | eSAKSHI is the official source. Rows from Empowered Indian, where present, are labelled unofficial. |
 | Central projects ≥ ₹150 crore | [MoSPI Flash Report, Table 6 (PAIMANA)](https://www.mospi.gov.in) | Monthly, with a ~7–8 week publication lag. Published with a state column and nothing finer. |
 
-_Auto-generated on 2026-12-13 by [`scripts/generate-wiki/india-index.mjs`](https://github.com/kaun-city/kaun/blob/master/scripts/generate-wiki/india-index.mjs), reading the kaun.city Supabase tables with the public anon key. Refreshed weekly by the `refresh-india-wiki` workflow; if something looks wrong the source of truth is the database, so please [open an issue](https://github.com/kaun-city/kaun/issues/new) with the seat code and the correction._
+_Auto-generated on 2026-12-20 by [`scripts/generate-wiki/india-index.mjs`](https://github.com/kaun-city/kaun/blob/master/scripts/generate-wiki/india-index.mjs), reading the kaun.city Supabase tables with the public anon key. Refreshed weekly by the `refresh-india-wiki` workflow; if something looks wrong the source of truth is the database, so please [open an issue](https://github.com/kaun-city/kaun/issues/new) with the seat code and the correction._
