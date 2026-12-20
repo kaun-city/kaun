@@ -6,7 +6,7 @@ import { Section } from "@/components/india/ObjectHeader"
 import { ProjectRow } from "@/components/india/ProjectRow"
 import { TrackerControls } from "@/components/india/TrackerControls"
 import { SourcesFooter } from "@/components/india/SourcesFooter"
-import { TRACKER_LIMIT, fetchProjectStates, fetchTrackedProjects, type TrackerSort } from "@/lib/india/api"
+import { TRACKER_LIMIT, fetchTrackerPage, type TrackerSort } from "@/lib/india/api"
 import { formatCrore, formatMonth } from "@/lib/india/format"
 import { SOURCE_MOSPI } from "@/lib/india/constants"
 
@@ -48,10 +48,7 @@ export default async function ProjectsPage({ searchParams }: Props) {
     ? (sp.sort as TrackerSort) : "cost_overrun"
   const stateParam = typeof sp.state === "string" && /^\d+$/.test(sp.state) ? Number(sp.state) : null
 
-  const [{ rows, reportMonth, total }, states] = await Promise.all([
-    fetchTrackedProjects({ stCode: stateParam, sort: sortParam }),
-    fetchProjectStates(),
-  ])
+  const { rows, reportMonth, total, states } = await fetchTrackerPage({ stCode: stateParam, sort: sortParam })
 
   const changed = rows.filter(r => r.cost_revised || r.schedule_changed)
   const stateName = stateParam ? states.find(s => s.st_code === stateParam)?.name : null

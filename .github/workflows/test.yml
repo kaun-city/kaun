@@ -44,6 +44,10 @@ jobs:
         working-directory: apps/web
         run: npm run build
 
+      - name: Check compiled proxy routes
+        working-directory: apps/web
+        run: node --test scripts/proxy-matchers.test.mjs
+
       - name: Audit production dependencies
         working-directory: apps/web
         run: npm audit --omit=dev --audit-level=high

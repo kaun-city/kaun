@@ -55,11 +55,7 @@ export function TrackerControls({
         ))}
       </div>
 
-      {/* State names only, no per-state count. fetchProjectStates() reads
-          one unpaginated PostgREST page, which the server caps at 1,000 rows
-          of the ~2,000 ongoing projects, so every count it produces is an
-          undercount (it printed "Telangana · 10" for a state with 72). The
-          page header states the real count once a state is chosen. */}
+      {/* The page header gives the count for the selected state. */}
       <select
         value={activeState ?? ""}
         onChange={e => go({ state: e.target.value === "" ? null : e.target.value })}
