@@ -1,4 +1,5 @@
 name: Refresh IFMS Work Orders
+run-name: Full refresh / ifms
 
 on:
   schedule:

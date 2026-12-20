@@ -404,7 +404,7 @@ export async function fetchWardGrievances(wardName: string, cityId = "bengaluru"
     "ward_name": `eq.${wardName}`,
     "city_id": `eq.${cityId}`,
     "category": "eq.ALL",
-    "select": "year,total_complaints,closed,in_progress,registered,reopened",
+    "select": "year,total_complaints,closed,in_progress,registered,reopened,data_source",
     "order": "year.desc",
     "limit": "3",
   })
@@ -435,7 +435,7 @@ export async function fetchTradeLicenses(wardName: string, cityId = "bengaluru")
   return await queryOrThrow<import('./types').WardTradeLicenses>('ward_trade_licenses', {
     'ward_name': `eq.${wardName}`,
     'city_id': `eq.${cityId}`,
-    'select': 'year,total_licenses,new_licenses,renewals,total_revenue,top_trade_type',
+    'select': 'year,total_licenses,new_licenses,renewals,total_revenue,top_trade_type,data_source',
     'order': 'year.desc',
     'limit': '3',
   })

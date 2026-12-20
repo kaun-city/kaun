@@ -1,10 +1,15 @@
 name: Refresh Trade Licenses
+run-name: ${{ inputs.mode == 'apply' && 'Full refresh / trade-licenses' || 'Manual trade-licenses / dry run' }}
 
 on:
-  schedule:
-    # 3rd of every month at 04:00 UTC
-    - cron: '0 4 3 * *'
+  # Final register archived 12 Sep 2026. The replacement portal has no public feed.
   workflow_dispatch:
+    inputs:
+      mode:
+        type: choice
+        description: Compare with loaded data or publish
+        options: [dry-run, apply]
+        default: dry-run
 
 jobs:
   refresh:
@@ -14,10 +19,15 @@ jobs:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
         with:
-          node-version: '20'
+          node-version: '24'
+          cache: npm
+      - run: npm ci --ignore-scripts --no-fund --no-audit
       - name: Run Trade Licenses scraper
         env:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
-          SUPABASE_MANAGEMENT_TOKEN: ${{ secrets.SUPABASE_MANAGEMENT_TOKEN }}
-        run: node scripts/refresh-trade-licenses.mjs
+          MODE: ${{ inputs.mode || 'apply' }}
+        run: |
+          args=()
+          if [[ "$MODE" != apply ]]; then args+=(--dry-run); fi
+          node scripts/refresh-trade-licenses.mjs "${args[@]}"

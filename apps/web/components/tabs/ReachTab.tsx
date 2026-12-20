@@ -82,7 +82,10 @@ export function ReachTab({ city, localOffices, departments, grievances, sakala, 
         <div className="space-y-2">
           <div className="flex items-center justify-between gap-2">
             <p className={EYEBROW}>Complaint Resolution</p>
-            <FreshnessBadge label="2021-23" source="BBMP" />
+            <FreshnessBadge
+              label={grievances.some(g => g.data_source?.startsWith("Vonter/")) ? "Vonter (ODbL)" : "OpenCity"}
+              source="BBMP"
+            />
           </div>
           <div className="border-t border-ink/15">
             {grievances.map(g => {
@@ -90,7 +93,7 @@ export function ReachTab({ city, localOffices, departments, grievances, sakala, 
               return (
                 <div key={g.year} className="flex items-center justify-between gap-4 border-b border-ink/15 py-2.5">
                   <div>
-                    <p className="font-mono text-sm font-semibold tabular-nums text-ink">{g.year}</p>
+                    <p className="font-mono text-sm font-semibold tabular-nums text-ink">{g.data_source?.startsWith("Vonter/") ? `Through ${g.data_source.slice(-10)}` : `${g.year} via OpenCity`}</p>
                     <p className="text-xs text-ink/60">{g.total_complaints.toLocaleString("en-IN")} complaints filed</p>
                   </div>
                   <div className="text-right">

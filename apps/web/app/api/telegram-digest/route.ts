@@ -1,3 +1,4 @@
+import { healthNotice, refreshJobs, refreshSummary, type Problems, type RefreshJob } from "@/lib/refresh-health"
 import { createClient } from "@supabase/supabase-js"
 import { sendTelegramMessage } from "@/lib/telegram"
 import { CRON_JOBS, recordCronRun } from "@/lib/cron-runs"
@@ -48,18 +49,16 @@ export async function GET(req: Request) {
     const { data: previous, error } = await supabase.from("cron_runs")
       .select("last_result").eq("job", CRON_JOBS.telegramHealth).maybeSingle()
     if (error) return Response.json({ error: "Cannot read previous alert state" }, { status: 503 })
-    const ifmsParam = new URL(req.url).searchParams.get("ifms")
-    const ifms = ifmsParam === "ok" || ifmsParam === "failed" ? ifmsParam : "unknown"
-    const state = JSON.stringify({ health, stale, ifms })
+    const params = new URL(req.url).searchParams
+    const problems: Problems = {}
+    for (const key of Object.keys(refreshJobs) as RefreshJob[]) {
+      const value = params.get(key)
+      if (value === "failed" || value === "overdue" || value === "unknown" || value === "review") problems[key] = value
+    }
     const lastState = previous?.last_result?.state
+    const { state, message } = healthNotice(health, stale, problems, lastState)
     if (state === lastState) return Response.json({ ok: true, unchanged: true })
-    const healthy = health === "healthy" && ifms !== "failed"
-    const sent = !lastState && healthy ? true : await sendTelegramMessage([
-      healthy ? "✅ Kaun recovered" : `⚠️ Kaun health: ${health}`,
-      stale.length ? `Stale jobs: ${stale.join(", ")}` : "",
-      ifms === "failed" ? "IFMS work-order refresh failed; saved data is retained." : "",
-      "https://kaun.city/status",
-    ].filter(Boolean).join("\n"))
+    const sent = !message || await sendTelegramMessage(message)
     // Persist only after delivery so a transient Telegram failure is retried.
     if (sent) await recordCronRun(supabase, CRON_JOBS.telegramHealth, true, { state })
     return Response.json({ ok: sent }, { status: sent ? 200 : 502 })
@@ -91,7 +90,8 @@ export async function GET(req: Request) {
   const issues = stale.map((job: string) => `Stale pipeline: ${job}`)
   if (!healthData) issues.push("Live health check unavailable.")
   try {
-    if (JSON.parse(previousHealth?.last_result?.state ?? "{}").ifms === "failed") issues.push("BBMP IFMS refresh failed; saved work-order data retained.")
+    const last = JSON.parse(previousHealth?.last_result?.state ?? "{}")
+    issues.push(...refreshSummary(last.refresh ?? (last.ifms === "failed" ? { ifms: "failed" } : {})))
   } catch { /* An unreadable previous check is not evidence of a source failure. */ }
   if (saved.error) issues.push("Cannot read the latest maintenance or traffic snapshot.")
   for (const table of healthData?.tables ?? []) {

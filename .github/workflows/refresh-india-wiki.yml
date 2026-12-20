@@ -39,10 +39,6 @@ jobs:
         with:
           node-version: '20'
 
-      # The India schema lands separately. Until it is applied a scheduled run
-      # should be a clear no-op rather than a weekly red X — same posture as
-      # refresh-india-roster's preflight. No key is needed to ask: the anon role
-      # can read in_constituencies, and a 200 is the whole signal.
       - name: Check the India schema is present
         id: preflight
         run: |
@@ -52,8 +48,8 @@ jobs:
           if [ "$code" = "200" ]; then
             echo "ready=true" >> "$GITHUB_OUTPUT"
           else
-            echo "ready=false" >> "$GITHUB_OUTPUT"
-            echo "::notice::in_constituencies is not reachable (HTTP $code) - the India schema migration has not been applied yet. Skipping."
+            echo "::error::in_constituencies unreachable (HTTP $code)"
+            exit 1
           fi
 
       - name: Regenerate India wiki pages

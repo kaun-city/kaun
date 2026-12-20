@@ -75,6 +75,7 @@ export async function GET(req: Request) {
       if (!res.ok) { errors.push(`${feed.name}: HTTP ${res.status}`); continue }
 
       const xml = await res.text()
+      if (!/<rss[\s>]/i.test(xml)) throw new Error("Not an RSS response")
       const items = parseRssItems(xml)
 
       for (const item of items) {

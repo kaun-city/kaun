@@ -68,7 +68,7 @@ import { resolve } from "path"
 import { openSink } from "./lib/sink.mjs"
 import { politeFetch, fetchToFile, CACHE_DIR } from "./lib/http.mjs"
 import { readXlsx } from "./lib/xlsx.mjs"
-import { parseCsv } from "../lib/parsers.mjs"
+import { fetchPrsMpTrack, prsSeatKey } from "./lib/prs-track.mjs"
 import { flag, opt, intOpt, banner, run } from "./lib/cli.mjs"
 
 const LOADER = "mp-activity"
@@ -77,9 +77,6 @@ const SESSION_DATES = `${SANSAD}/api_ls/business/AllLoksabhaAndSessionDates`
 const ATTENDANCE = `${SANSAD}/api_ls/member/getMemberAttendanceMemberWise`
 const QUESTIONS = `${SANSAD}/api_ls/question/qetFilteredQuestionsAns`
 const QUESTION_MEMBERS = `${SANSAD}/api_ls/question/getMembers`
-const PRS_MP_TRACK =
-  "https://prsindia.org/mptrack/download?file_path=files/mptrack/18-lok-sabha/Mp-Track/18%20LS%20MP%20Track.csv"
-
 const ZENODO_RECORD = "https://zenodo.org/api/records/18146342"   // CC BY 4.0
 const ZENODO_CUTOFF = "2025-12-31"
 const ZENODO_FILES = { debates: "Loksabha_debates.xlsx", questions: "Loksabha_questions.xlsx" }
@@ -191,6 +188,29 @@ export function memberForSeat(rosterRows = []) {
 
 /* -------------------------------------------------------------------------- */
 
+// Sansad lists scheduled sessions before any members have attended. Avoid
+// publishing a partial register or measuring attendance against future dates.
+export function completedSessions(sessions, now = new Date()) {
+  const today = now.toLocaleDateString("en-CA", { timeZone: "Asia/Kolkata" })
+  return sessions.filter(s => s.dates.length && s.dates.at(-1) < today)
+}
+
+// Division numbers can change mid-session. A pair of counts alone cannot
+// establish which days overlap. Preserve the prior record for human review.
+export function distinctAttendance(rows) {
+  const byId = new Map()
+  const conflicts = new Set()
+  for (const row of rows) {
+    const prev = byId.get(row.mp_id)
+    if ((prev && prev.signed_days !== row.signed_days) || row.signed_days > row.sittings_held) {
+      conflicts.add(row.mp_id)
+    }
+    byId.set(row.mp_id, row)
+  }
+  return { safe: [...byId.values()].filter(r => !conflicts.has(r.mp_id)),
+    review: rows.filter(r => conflicts.has(r.mp_id)) }
+}
+
 async function fetchSessions() {
   const all = await politeFetch(SESSION_DATES, {
     namespace: "sansad", headers: HEADERS, maxAgeMs: 24 * 3600e3,
@@ -280,9 +300,15 @@ async function main() {
 
   /* ---- the roster is the prerequisite ---------------------------------- */
   const mps = await sink.select("in_mps", {
-    columns: "id,mpsno,house,term_label,is_minister,status,name",
+    columns: "id,mpsno,house,term_label,is_minister,status,name,pc_code",
   })
   const ls = mps.filter(m => m.house === "LS" && m.term_label === TERM_LABEL)
+  if (flag("preview-roster")) {
+    if (apply) throw new Error("--preview-roster is read-only")
+    const { runRoster } = await import("./sansad-roster.mjs")
+    const preview = new Map((await runRoster()).map(m => [m.mpsno, m]))
+    for (const m of ls) Object.assign(m, preview.get(Number(m.mpsno)))
+  }
   if (!ls.length) {
     sink.warn("in_mps has no LS18 rows — run sansad-roster.mjs first. " +
       "in_mp_activity.mp_id is a NOT NULL foreign key, so there is nothing to write.")
@@ -299,8 +325,9 @@ async function main() {
   })
 
   /* ---- pass 1: attendance (live) --------------------------------------- */
-  const sessions = (await fetchSessions())
+  const sessions = completedSessions(await fetchSessions())
     .filter(s => onlySession == null || s.session_no === onlySession)
+  if (!sessions.length) throw new Error("No completed LS18 sessions found for this run")
   sink.count("LS18 sessions", sessions.length)
 
   const attendanceRows = []
@@ -308,15 +335,15 @@ async function main() {
   for (const s of sessions) {
     const list = await fetchAttendance(s.session_no)
     if (!Array.isArray(list) || !list.length) {
-      sink.warn(`session ${s.session_no}: attendance endpoint returned nothing`)
-      continue
+      throw new Error(`session ${s.session_no}: attendance endpoint returned nothing`)
     }
-    const held = s.dates.length || null
+    const held = s.dates.length
+    const sessionRows = []
     for (const a of list) {
       const m = byMpsno.get(Number(a.mpsno))
       if (!m) { unknownMpsno.add(Number(a.mpsno)); continue }
       const signed = Number.isFinite(a.signedDaysCount) ? Number(a.signedDaysCount) : null
-      attendanceRows.push(applyMinisterRule({
+      sessionRows.push(applyMinisterRule({
         ...base(m),
         period_kind: "session",
         session_no: s.session_no,
@@ -329,12 +356,22 @@ async function main() {
         data_source: "sansad.in",
       }, m.is_minister))
     }
-    sink.count(`session ${s.session_no} attendance rows`, list.length)
+    const { safe, review } = distinctAttendance(sessionRows)
+    if (review.length) {
+      const count = new Set(review.map(r => r.mp_id)).size
+      sink.warn(`session ${s.session_no}: conflicting attendance counts for ${count} members, preserving their records`)
+      sink.review(`attendance-session-${s.session_no}`, review)
+      console.warn(`::warning::Session ${s.session_no}: ${count} ambiguous attendance counts held for review`)
+    }
+    attendanceRows.push(...safe)
+    sink.count(`session ${s.session_no} attendance rows`, safe.length)
   }
   if (unknownMpsno.size) {
     sink.warn(`${unknownMpsno.size} mpsno value(s) in attendance data are not in in_mps ` +
       `(roster is stale — re-run sansad-roster.mjs)`)
     sink.review("unknown-mpsno", [...unknownMpsno].map(mpsno => ({ mpsno })))
+    sink.finish({ gate: "failed" })
+    throw new Error("Attendance references members missing from the roster")
   }
 
   /* ---- pass 2: questions ------------------------------------------------ */
@@ -425,20 +462,16 @@ async function main() {
 
   /* ---- pass 4: PRS term-cumulative rows --------------------------------- */
   const termRows = []
-  try {
-    const csv = await politeFetch(PRS_MP_TRACK, { namespace: "prs", json: false, maxAgeMs: 7 * 24 * 3600e3 })
-    const parsed = parseCsv(csv)
-    const head = parsed[0].map(h => h.trim())
-    const idx = Object.fromEntries(head.map((h, i) => [h, i]))
-    // PRS has no mpsno. It is joined through pc_code, which in_mps already
-    // carries — the same structural bridge sansad-roster uses for the minister
-    // flag, not a name match.
-    const mpsWithPc = await sink.select("in_mps", { columns: "id,mpsno,name,pc_code,house,term_label,is_minister,status" })
+  const speakerIds = new Set()
+  const attendanceExempt = new Set()
+  {
+    const parsed = await fetchPrsMpTrack()
     const rosterByPc = new Map()
-    for (const m of mpsWithPc) {
-      if (m.house !== "LS" || m.term_label !== TERM_LABEL || !m.pc_code) continue
-      if (!rosterByPc.has(m.pc_code)) rosterByPc.set(m.pc_code, [])
-      rosterByPc.get(m.pc_code).push(m)
+    for (const m of ls) {
+      if (!m.pc_code) continue
+      const key = prsSeatKey(m.pc_code, m.status === "Sitting")
+      if (!rosterByPc.has(key)) rosterByPc.set(key, [])
+      rosterByPc.get(key).push(m)
     }
     const { loadPcReference, loadAliases, aliasCandidate } = await import("./lib/pc-reference.mjs")
     const reference = await loadPcReference(sink)
@@ -447,13 +480,11 @@ async function main() {
     let matched = 0
     const aliasCandidates = []
     const unmatchedSeats = []
-    for (const r of parsed.slice(1)) {
-      if (r.length <= idx.mp_house) continue
-      if (!/lok/i.test(r[idx.mp_house] ?? "")) continue
-      const sourceKey = `${r[idx.state]}|${r[idx.pc_name]}`
+    for (const r of parsed) {
+      const sourceKey = `${r.state}|${r.pc_name}`
       const res = reference?.resolve({
         source: "prs", sourceKey,
-        stateName: r[idx.state], name: r[idx.pc_name], aliases,
+        stateName: r.state, name: r.pc_name, aliases,
       }) ?? { pc_code: null, reason: "no_pc_reference" }
       // An unresolved label is a REPORTED gap, not a skipped row. PRS spells 17
       // seats its own way ("Joynagar" for Jaynagar, "Pataliputra" for
@@ -461,31 +492,34 @@ async function main() {
       // how 17 members ended up with session rows and no term total at all.
       if (!res.pc_code) {
         aliasCandidates.push(aliasCandidate({
-          source: "prs", sourceKey, sourceLabel: r[idx.pc_name],
-          stateName: r[idx.state], reason: res.reason ?? "no_exact_match",
-          extra: { prs_mp_name: r[idx.mp_name] ?? "", prs_term: r[idx.term] ?? "" },
+          source: "prs", sourceKey, sourceLabel: r.pc_name,
+          stateName: r.state, reason: res.reason ?? "no_exact_match",
+          extra: { prs_mp_name: r.mp_name ?? "", prs_term: r.term ?? "" },
         }))
         continue
       }
-      const m = memberForSeat(rosterByPc.get(res.pc_code))
-      if (!m) {
+      const candidates = rosterByPc.get(prsSeatKey(res.pc_code, r.sitting)) ?? []
+      const m = memberForSeat(candidates)
+      if (!m || m.is_minister !== r.is_minister) {
         unmatchedSeats.push({
           pc_code: res.pc_code,
-          prs_state: r[idx.state], prs_pc_name: r[idx.pc_name], prs_mp_name: r[idx.mp_name],
-          roster_rows: (rosterByPc.get(res.pc_code) ?? [])
+          prs_state: r.state, prs_pc_name: r.pc_name, prs_mp_name: r.mp_name,
+          roster_rows: candidates
             .map(x => `${x.id}:${x.name} [${x.status}]`).join(" | ") || "(no roster row)",
         })
         continue
       }
       matched++
+      if (/^As a Speaker,/i.test(r.mp_note)) speakerIds.add(m.id)
+      if (/LoP does not sign the attendance register/i.test(r.mp_note)) attendanceExempt.add(m.id)
       termRows.push(applyMinisterRule({
         ...base(m), period_kind: "term", session_no: 0,
-        session_label: r[idx.term] ?? null,
+        session_label: r.term ?? null,
         session_start: null, session_end: null,
-        attendance_pct: parsePrsAttendance(r[idx.attendance]),
-        questions_asked: parsePrsInt(r[idx.questions]),
-        debates: parsePrsInt(r[idx.debates]),
-        private_member_bills: parsePrsInt(r[idx.private_member_bills]),
+        attendance_pct: parsePrsAttendance(r.attendance),
+        questions_asked: parsePrsInt(r.questions),
+        debates: parsePrsInt(r.debates),
+        private_member_bills: parsePrsInt(r.private_member_bills),
         data_source: "prsindia.org",
       }, m.is_minister))
     }
@@ -501,8 +535,21 @@ async function main() {
       sink.warn(`${unmatchedSeats.length} PRS row(s) resolved to a seat the roster cannot name one member for`)
       sink.review("prs-seat-without-one-member", unmatchedSeats)
     }
-  } catch (e) {
-    sink.warn(`PRS MP Track unavailable (${e.message.slice(0, 120)}) — no period_kind='term' rows this run`)
+    if (termRows.length !== ls.length || new Set(termRows.map(r => r.mp_id)).size !== ls.length
+      || aliasCandidates.length || unmatchedSeats.length) {
+      sink.finish({ gate: "failed" })
+      throw new Error("PRS coverage or minister flags disagree with LS18. Refresh the roster first.")
+    }
+  }
+
+  // Speaker and Leader of Opposition are not ministers. The latter still
+  // asks questions, so only withhold the attendance fields for that role.
+  for (const row of [...attendanceRows, ...questionRows, ...termRows]) {
+    if (speakerIds.has(row.mp_id)) Object.assign(row, applyMinisterRule(row, true))
+    if (attendanceExempt.has(row.mp_id) && "attendance_pct" in row) {
+      row.attendance_pct = null
+      if ("signed_days" in row) row.signed_days = null
+    }
   }
 
   /* ---- write ------------------------------------------------------------ */
@@ -516,16 +563,24 @@ async function main() {
 
   // Each pass updates only what it owns, so a questions run cannot blank the
   // attendance a previous run wrote (and vice versa).
-  await sink.upsert("in_mp_activity", attendanceRows, {
-    conflict: KEY, batch: 400,
-    updateColumns: ["mpsno", "house", "term_label", "session_label", "session_start",
-      "session_end", "sittings_held", "signed_days", "attendance_pct",
-      "metrics_excluded", "metrics_excluded_reason", "data_source"],
-  })
-  await sink.upsert("in_mp_activity", questionRows, {
-    conflict: KEY, batch: 400,
-    updateColumns: ["questions_asked", "metrics_excluded", "metrics_excluded_reason"],
-  })
+  // PostgREST pads every row in a batch to the same keys. Mixing minister
+  // nulls into normal attendance writes would erase previously loaded questions.
+  for (const excluded of [false, true]) {
+    await sink.upsert("in_mp_activity", attendanceRows.filter(r => r.metrics_excluded === excluded), {
+      conflict: KEY, batch: 400,
+      updateColumns: ["mpsno", "house", "term_label", "session_label", "session_start",
+        "session_end", "sittings_held", "signed_days", "attendance_pct",
+        ...(excluded ? ["questions_asked", "private_member_bills"] : []),
+        "metrics_excluded", "metrics_excluded_reason", "data_source"],
+    })
+  }
+  for (const excluded of [false, true]) {
+    await sink.upsert("in_mp_activity", questionRows.filter(r => r.metrics_excluded === excluded), {
+      conflict: KEY, batch: 400,
+      updateColumns: ["questions_asked", "metrics_excluded", "metrics_excluded_reason",
+        ...(excluded ? ["signed_days", "attendance_pct", "private_member_bills"] : [])],
+    })
+  }
   await sink.upsert("in_mp_activity", debateRows, {
     conflict: KEY, batch: 400, updateColumns: ["debates"],
   })

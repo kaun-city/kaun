@@ -16,14 +16,14 @@ import {
 } from "../apps/web/lib/egress.mjs"
 import { egressFetch } from "../scripts/lib/egress.mjs"
 import { monthsToLoad } from "../scripts/india/mospi-missing-months.mjs"
-import { MAX_FAILED_WARD_SHARE, dollarQuote, swapSql } from "../scripts/adapters/ifms.mjs"
+import { dollarQuote, swapSql } from "../scripts/adapters/ifms.mjs"
 
 const read = path => readFileSync(new URL(`../${path}`, import.meta.url), "utf8")
 
 // ── What the relay will fetch ──────────────────────────────
 
 test("the relay fetches only the government hosts that refuse GitHub's runners", () => {
-  assert.deepEqual(Object.keys(EGRESS_HOSTS).sort(), ["accounts.bbmp.gov.in", "paimana-proj.mospi.gov.in", "sakala.kar.nic.in"])
+  assert.deepEqual(Object.keys(EGRESS_HOSTS).sort(), ["accounts.bbmp.gov.in", "kppp.karnataka.gov.in", "paimana-proj.mospi.gov.in", "sakala.kar.nic.in"])
   assert.equal(egressTarget("https://paimana-proj.mospi.gov.in/ReportPage/ViewPdf?id=1322").url.hostname, "paimana-proj.mospi.gov.in")
   assert.equal(egressTarget("http://sakala.kar.nic.in/gsc_rpt/gsc_rpt_menu.aspx").url.protocol, "http:", "Sakala redirects to http")
   assert.match(egressTarget("http://accounts.bbmp.gov.in/PublicView/").error, /http: is not allowed/)
@@ -85,12 +85,18 @@ test("relayed hosts go through kaun.city with the secret; everything else is a p
     return new Response("ok")
   }, async () => {
     await egressFetch("https://paimana-proj.mospi.gov.in/", { headers: { "User-Agent": "KaunBot" } })
-    await egressFetch("https://kppp.karnataka.gov.in/api", { method: "POST", body: "{}" })
+    await egressFetch("https://kppp.karnataka.gov.in/supplier-registration-service/v1/api/portal-service/works/search-eproc-tenders?page=0", { method: "POST", body: "{}" })
+    await egressFetch("https://example.com/api", { method: "POST", body: "{}" })
   })
   assert.equal(calls[0].url, "https://kaun.city/api/egress?url=https%3A%2F%2Fpaimana-proj.mospi.gov.in%2F")
   assert.equal(new Headers(calls[0].init.headers).get(EGRESS_SECRET_HEADER), "s3cret")
   assert.equal(new Headers(calls[0].init.headers).get("user-agent"), "KaunBot")
-  assert.equal(calls[1].url, "https://kppp.karnataka.gov.in/api", "KPPP works from GitHub; it isn't relayed")
+  assert.ok(calls[1].url.startsWith("https://kaun.city/api/egress?url=https%3A%2F%2Fkppp.karnataka.gov.in"))
+  assert.equal(calls[1].init.method, "POST")
+  assert.equal(calls[1].init.body, "{}")
+  assert.ok(egressTarget("https://kppp.karnataka.gov.in/api").error)
+  assert.equal(calls[2].url, "https://example.com/api")
+  assert.equal(new Headers(calls[2].init.headers).has(EGRESS_SECRET_HEADER), false)
 })
 
 test("without the relay configured, even relayed hosts are fetched directly", async () => {
@@ -136,13 +142,13 @@ test("a relay failure reads as a failed fetch, so the job's retries and exit cod
   assert.equal(res.status, 500, "the site's own errors come back as responses")
 })
 
-test("the three jobs send their requests through the relay", () => {
-  for (const script of ["scripts/adapters/ifms.mjs", "scripts/refresh-sakala.mjs", "scripts/india/lib/http.mjs"]) {
+test("the scheduled jobs send their requests through the relay", () => {
+  for (const script of ["scripts/adapters/kppp.mjs", "scripts/adapters/ifms.mjs", "scripts/refresh-sakala.mjs", "scripts/india/lib/http.mjs"]) {
     const source = read(script)
     assert.match(source, /egressFetch\(/, script)
     assert.doesNotMatch(source.replace(/\/\/.*$/gm, ""), /[^s]fetch\((HOME_URL|`\$\{DATA_URL\}|hopUrl|pageUrl|url,)/, `${script} still fetches a relayed host directly`)
   }
-  for (const workflow of ["refresh-ifms", "refresh-india-mospi", "refresh-sakala"]) {
+  for (const workflow of ["refresh-kppp", "refresh-ifms", "refresh-india-mospi", "refresh-sakala"]) {
     const yml = read(`.github/workflows/${workflow}.yml`)
     assert.match(yml, /KAUN_EGRESS_URL: https:\/\/kaun\.city\/api\/egress/, workflow)
     assert.match(yml, /KAUN_EGRESS_SECRET: \$\{\{ secrets\.CRON_SECRET \}\}/, workflow)
@@ -183,8 +189,6 @@ test("IFMS rows are swapped in by one transaction from a staging table", () => {
   assert.equal(dollarQuote("x $ifms$ y"), "$ifmsx$x $ifms$ y$ifmsx$")
 
   const adapter = read("scripts/adapters/ifms.mjs")
-  assert.equal(MAX_FAILED_WARD_SHARE, 0.1)
-  assert.match(adapter, /if \(failed > list\.length \* MAX_FAILED_WARD_SHARE\) \{\s*throw new Error/)
   assert.doesNotMatch(adapter, /insertRows\("bbmp_work_orders"/, "no batched inserts straight into the live table")
   assert.match(adapter, /if \(staged !== rows\.length\) throw new Error/)
 })

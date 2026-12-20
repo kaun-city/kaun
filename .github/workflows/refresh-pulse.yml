@@ -1,4 +1,5 @@
 name: Refresh CityPulse RSS
+run-name: Full refresh / pulse
 
 on:
   schedule:
@@ -27,5 +28,9 @@ jobs:
           echo "$BODY" | jq . 2>/dev/null || echo "$BODY"
           if [ "$HTTP_CODE" -ne 200 ]; then
             echo "::error::refresh-pulse returned HTTP $HTTP_CODE"
+            exit 1
+          fi
+          if ! jq -e '.ok == true and .succeeded == true' <<<"$BODY" >/dev/null; then
+            echo "::error::The RSS refresh failed even though the API responded."
             exit 1
           fi

@@ -294,27 +294,27 @@
   "contentRange": "0-3/*",
   "body": "[{\"ward_no\":79,\"ward_name\":\"Sarvagna Nagar\",\"assembly_constituency\":\"C.V. RAMAN NAGAR\",\"meetings_count\":24,\"period\":\"2020-2022\"}, \n {\"ward_no\":80,\"ward_name\":\"Hoysala Nagar\",\"assembly_constituency\":\"C.V. RAMAN NAGAR\",\"meetings_count\":22,\"period\":\"2020-2022\"}, \n {\"ward_no\":88,\"ward_name\":\"Jeevanbhima Nagar\",\"assembly_constituency\":\"C.V. RAMAN NAGAR\",\"meetings_count\":19,\"period\":\"2020-2022\"}, \n {\"ward_no\":58,\"ward_name\":\"New Tippasandra\",\"assembly_constituency\":\"C.V. RAMAN NAGAR\",\"meetings_count\":38,\"period\":\"2020-2022\"}]"
  },
- "GET /rest/v1/ward_grievances?ward_name=eq.Doddakanahalli&city_id=eq.bengaluru&category=eq.ALL&select=year%2Ctotal_complaints%2Cclosed%2Cin_progress%2Cregistered%2Creopened&order=year.desc&limit=3": {
+ "GET /rest/v1/ward_grievances?ward_name=eq.Doddakanahalli&city_id=eq.bengaluru&category=eq.ALL&select=year%2Ctotal_complaints%2Cclosed%2Cin_progress%2Cregistered%2Creopened%2Cdata_source&order=year.desc&limit=3": {
   "status": 200,
   "contentRange": "*/*",
   "body": "[]"
  },
- "GET /rest/v1/ward_grievances?ward_name=eq.Hoysala+Nagar&city_id=eq.bengaluru&category=eq.ALL&select=year%2Ctotal_complaints%2Cclosed%2Cin_progress%2Cregistered%2Creopened&order=year.desc&limit=3": {
+ "GET /rest/v1/ward_grievances?ward_name=eq.Hoysala+Nagar&city_id=eq.bengaluru&category=eq.ALL&select=year%2Ctotal_complaints%2Cclosed%2Cin_progress%2Cregistered%2Creopened%2Cdata_source&order=year.desc&limit=3": {
   "status": 200,
   "contentRange": "0-1/*",
   "body": "[{\"year\":2025,\"total_complaints\":816,\"closed\":739,\"in_progress\":0,\"registered\":48,\"reopened\":5}, \n {\"year\":2024,\"total_complaints\":1585,\"closed\":1459,\"in_progress\":2,\"registered\":27,\"reopened\":4}]"
  },
- "GET /rest/v1/ward_grievances?ward_name=eq.New+Bayappanahalli&city_id=eq.bengaluru&category=eq.ALL&select=year%2Ctotal_complaints%2Cclosed%2Cin_progress%2Cregistered%2Creopened&order=year.desc&limit=3": {
+ "GET /rest/v1/ward_grievances?ward_name=eq.New+Bayappanahalli&city_id=eq.bengaluru&category=eq.ALL&select=year%2Ctotal_complaints%2Cclosed%2Cin_progress%2Cregistered%2Creopened%2Cdata_source&order=year.desc&limit=3": {
   "status": 200,
   "contentRange": "*/*",
   "body": "[]"
  },
- "GET /rest/v1/ward_grievances?ward_name=eq.Old+Thippasandra&city_id=eq.bengaluru&category=eq.ALL&select=year%2Ctotal_complaints%2Cclosed%2Cin_progress%2Cregistered%2Creopened&order=year.desc&limit=3": {
+ "GET /rest/v1/ward_grievances?ward_name=eq.Old+Thippasandra&city_id=eq.bengaluru&category=eq.ALL&select=year%2Ctotal_complaints%2Cclosed%2Cin_progress%2Cregistered%2Creopened%2Cdata_source&order=year.desc&limit=3": {
   "status": 200,
   "contentRange": "*/*",
   "body": "[]"
  },
- "GET /rest/v1/ward_grievances?ward_name=eq.Varthuru&city_id=eq.bengaluru&category=eq.ALL&select=year%2Ctotal_complaints%2Cclosed%2Cin_progress%2Cregistered%2Creopened&order=year.desc&limit=3": {
+ "GET /rest/v1/ward_grievances?ward_name=eq.Varthuru&city_id=eq.bengaluru&category=eq.ALL&select=year%2Ctotal_complaints%2Cclosed%2Cin_progress%2Cregistered%2Creopened%2Cdata_source&order=year.desc&limit=3": {
   "status": 200,
   "contentRange": "*/*",
   "body": "[]"
@@ -484,27 +484,27 @@
   "contentRange": "0-5/*",
   "body": "[{\"ward_no\":149,\"ward_name\":\"Varthuru\",\"buildings_facilities\":1727729,\"drainage\":26410962,\"roads_and_drains\":182593296,\"roads_and_infrastructure\":717892294,\"streetlighting\":23248143,\"waste_management\":742051,\"water_and_sanitation\":80058603,\"grand_total\":1047780942,\"period\":\"2018-2023\"}, \n {\"ward_no\":150,\"ward_name\":\"Bellanduru\",\"buildings_facilities\":3256103,\"drainage\":102131779,\"roads_and_drains\":162795466,\"roads_and_infrastructure\":468402628,\"streetlighting\":27238679,\"waste_management\":15123950,\"water_and_sanitation\":77146224,\"grand_total\":863688815,\"period\":\"2018-2023\"}, \n {\"ward_no\":84,\"ward_name\":\"Hagadur\",\"buildings_facilities\":20672509,\"drainage\":133844568,\"roads_and_drains\":109880568,\"roads_and_infrastructure\":297046489,\"streetlighting\":73788316,\"waste_management\":6490016,\"water_and_sanitation\":51710710,\"grand_total\":735982551,\"period\":\"2018-2023\"}, \n {\"ward_no\":82,\"ward_name\":\"GarudachaPlaya\",\"buildings_facilities\":24437428,\"drainage\":61725430,\"roads_and_drains\":298559043,\"roads_and_infrastructure\":141737575,\"streetlighting\":17231692,\"waste_management\":11300936,\"water_and_sanitation\":36611520,\"grand_total\":616225398,\"period\":\"2018-2023\"}, \n {\"ward_no\":83,\"ward_name\":\"Kadugodi\",\"buildings_facilities\":5462414,\"drainage\":11379299,\"roads_and_drains\":75177153,\"roads_and_infrastructure\":430734212,\"streetlighting\":18684993,\"waste_management\":1221907,\"water_and_sanitation\":38080541,\"grand_total\":587662543,\"period\":\"2018-2023\"}, \n {\"ward_no\":85,\"ward_name\":\"DoddNekkundi\",\"buildings_facilities\":7206800,\"drainage\":25294301,\"roads_and_drains\":140026203,\"roads_and_infrastructure\":148112054,\"streetlighting\":26818095,\"waste_management\":703898,\"water_and_sanitation\":19003002,\"grand_total\":387771061,\"period\":\"2018-2023\"}]"
  },
- "GET /rest/v1/ward_trade_licenses?ward_name=eq.Doddakanahalli&city_id=eq.bengaluru&select=year%2Ctotal_licenses%2Cnew_licenses%2Crenewals%2Ctotal_revenue%2Ctop_trade_type&order=year.desc&limit=3": {
+ "GET /rest/v1/ward_trade_licenses?ward_name=eq.Doddakanahalli&city_id=eq.bengaluru&select=year%2Ctotal_licenses%2Cnew_licenses%2Crenewals%2Ctotal_revenue%2Ctop_trade_type%2Cdata_source&order=year.desc&limit=3": {
   "status": 200,
   "contentRange": "*/*",
   "body": "[]"
  },
- "GET /rest/v1/ward_trade_licenses?ward_name=eq.Hoysala+Nagar&city_id=eq.bengaluru&select=year%2Ctotal_licenses%2Cnew_licenses%2Crenewals%2Ctotal_revenue%2Ctop_trade_type&order=year.desc&limit=3": {
+ "GET /rest/v1/ward_trade_licenses?ward_name=eq.Hoysala+Nagar&city_id=eq.bengaluru&select=year%2Ctotal_licenses%2Cnew_licenses%2Crenewals%2Ctotal_revenue%2Ctop_trade_type%2Cdata_source&order=year.desc&limit=3": {
   "status": 200,
   "contentRange": "*/*",
   "body": "[]"
  },
- "GET /rest/v1/ward_trade_licenses?ward_name=eq.New+Bayappanahalli&city_id=eq.bengaluru&select=year%2Ctotal_licenses%2Cnew_licenses%2Crenewals%2Ctotal_revenue%2Ctop_trade_type&order=year.desc&limit=3": {
+ "GET /rest/v1/ward_trade_licenses?ward_name=eq.New+Bayappanahalli&city_id=eq.bengaluru&select=year%2Ctotal_licenses%2Cnew_licenses%2Crenewals%2Ctotal_revenue%2Ctop_trade_type%2Cdata_source&order=year.desc&limit=3": {
   "status": 200,
   "contentRange": "*/*",
   "body": "[]"
  },
- "GET /rest/v1/ward_trade_licenses?ward_name=eq.Old+Thippasandra&city_id=eq.bengaluru&select=year%2Ctotal_licenses%2Cnew_licenses%2Crenewals%2Ctotal_revenue%2Ctop_trade_type&order=year.desc&limit=3": {
+ "GET /rest/v1/ward_trade_licenses?ward_name=eq.Old+Thippasandra&city_id=eq.bengaluru&select=year%2Ctotal_licenses%2Cnew_licenses%2Crenewals%2Ctotal_revenue%2Ctop_trade_type%2Cdata_source&order=year.desc&limit=3": {
   "status": 200,
   "contentRange": "*/*",
   "body": "[]"
  },
- "GET /rest/v1/ward_trade_licenses?ward_name=eq.Varthuru&city_id=eq.bengaluru&select=year%2Ctotal_licenses%2Cnew_licenses%2Crenewals%2Ctotal_revenue%2Ctop_trade_type&order=year.desc&limit=3": {
+ "GET /rest/v1/ward_trade_licenses?ward_name=eq.Varthuru&city_id=eq.bengaluru&select=year%2Ctotal_licenses%2Cnew_licenses%2Crenewals%2Ctotal_revenue%2Ctop_trade_type%2Cdata_source&order=year.desc&limit=3": {
   "status": 200,
   "contentRange": "*/*",
   "body": "[]"

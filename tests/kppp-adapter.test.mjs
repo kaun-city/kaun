@@ -29,3 +29,13 @@ test("toRow keeps the canonical department and extracts a legacy ward reference"
   assert.equal(row.ward_no, 153)
   assert.equal(row.issued_date, "2026-09-04")
 })
+
+test("reject invalid pages without treating a legitimate empty category as failure", async () => {
+  const { validateTenderPage } = await import("../scripts/adapters/kppp.mjs")
+  const row = { id: 1, title: "Work", publishedDate: "20-12-2026 12:00" }
+  assert.equal(validateTenderPage([], "0", 0).total, 0)
+  assert.equal(validateTenderPage([row], "101", 1).data.length, 1)
+  assert.throws(() => validateTenderPage([], null, 0), /missing total/)
+  assert.throws(() => validateTenderPage([], "100", 0), /Incomplete/)
+  assert.throws(() => validateTenderPage([{ id: 2 }], "1", 0), /missing identity/)
+})

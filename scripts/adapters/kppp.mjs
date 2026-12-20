@@ -3,6 +3,7 @@
 // Usage: node scripts/adapters/kppp.mjs [--full] [--dry-run] [--since=YYYY-MM-DD] [--max-pages=N]
 // Env:   SUPABASE_URL, SUPABASE_SERVICE_KEY, SUPABASE_MANAGEMENT_TOKEN
 
+import { egressFetch } from "../lib/egress.mjs"
 import { fileURLToPath } from "node:url"
 
 let database
@@ -62,10 +63,25 @@ function parseDate(s) {
 
 async function fetchPage(path, body, page) {
   const url = `${KPPP_BASE}/${path}?page=${page}&size=100&order-by-tender-publish=true`
-  const res = await fetch(url, { method: "POST", headers: HEADERS, body: JSON.stringify(body) })
+  const res = await egressFetch(url, { signal: AbortSignal.timeout(30000), method: "POST", headers: HEADERS, body: JSON.stringify(body) })
   if (!res.ok) throw new Error(`KPPP ${path} page ${page}: ${res.status}`)
-  const total = parseInt(res.headers.get("X-Total-Count") || "0", 10)
+  const count = res.headers.get("X-Total-Count")
   const data = await res.json()
+  return validateTenderPage(data, count, page)
+}
+
+export function validateTenderPage(data, count, page) {
+  if (!Array.isArray(data) || !/^\d+$/.test(count ?? "")) throw new Error("Invalid KPPP page or missing total")
+  const total = Number(count)
+  if (data.length !== Math.min(100, Math.max(0, total - page * 100))) {
+    throw new Error("Incomplete KPPP page " + page)
+  }
+  for (const item of data) {
+    const date = parseDate(item.publishedDate)
+    if (!(item.tenderNumber || item.id) || !item.title?.trim() || !date || !/^\d{4}-\d{2}-\d{2}$/.test(date)) {
+      throw new Error("KPPP row missing identity, title or publication date")
+    }
+  }
   return { data, total }
 }
 
@@ -73,7 +89,7 @@ async function scrapeCategory(path, category, agency, sinceDate) {
   const body = { category, status: "ALL", deptId: agency.id }
   let page = 0, all = [], total = 999
 
-  while (all.length < total) {
+  while (page * 100 < total) {
     const { data, total: t } = await fetchPage(path, body, page)
     total = t
     if (!data.length) break
@@ -81,7 +97,8 @@ async function scrapeCategory(path, category, agency, sinceDate) {
     if (!FULL && sinceDate) {
       const filtered = data.filter(x => {
         const d = parseDate(x.publishedDate)
-        return !d || d > sinceDate
+        // Replay the last day to cover same-day notices and an interrupted batch.
+        return d >= sinceDate
       })
       all.push(...filtered)
       if (filtered.length < data.length) break
@@ -93,7 +110,7 @@ async function scrapeCategory(path, category, agency, sinceDate) {
     await new Promise(r => setTimeout(r, 300))
   }
 
-  return all
+  return { rows: all, total }
 }
 
 export function toRow(t, agency) {
@@ -144,6 +161,7 @@ async function main() {
 
   // Collect across all (agency, category) combinations.
   // De-dupe by kppp_id with first-agency-wins since cross-agency overlap is rare.
+  let sourceCount = 0
   const byId = new Map()
   const perAgency = {}
 
@@ -151,7 +169,8 @@ async function main() {
     perAgency[agency.name] = { fetched: 0, kept: 0 }
     for (const { path, category } of CATEGORIES) {
       try {
-        const tenders = await scrapeCategory(path, category, agency, sinceDate)
+        const { rows: tenders, total } = await scrapeCategory(path, category, agency, sinceDate)
+        sourceCount += total
         perAgency[agency.name].fetched += tenders.length
 
         for (const t of tenders) {
@@ -164,12 +183,14 @@ async function main() {
         }
         console.log(`  ${agency.name}/${category}: ${tenders.length} fetched`)
       } catch (e) {
-        console.error(`  ${agency.name}/${category} FAILED:`, e.message)
+        throw new Error(`${agency.name}/${category} failed: ${e.message}. No tenders written.`)
       }
     }
   }
 
-  const rows = Array.from(byId.values())
+  if (!sourceCount) throw new Error("KPPP returned no source records across all agencies")
+  // Do not advance the global date past rows still waiting to be written.
+  const rows = Array.from(byId.values()).sort((a, b) => a.issued_date.localeCompare(b.issued_date))
   console.log(`  Unique tenders to upsert: ${rows.length}`)
   for (const agency of AGENCIES) {
     const counts = perAgency[agency.name]

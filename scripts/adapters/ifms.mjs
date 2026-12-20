@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // ifms.mjs — Ingest live work orders from BBMP IFMS PublicView.
-// Usage: node scripts/adapters/ifms.mjs [--dry-run] [--ward <rid>] [--limit <N>]
+// Usage: node scripts/adapters/ifms.mjs [--dry-run [--ward <rid>] [--limit <N>]]
 // Env:   SUPABASE_URL, SUPABASE_SERVICE_KEY, SUPABASE_MANAGEMENT_TOKEN
 //
 // The PublicView portal at accounts.bbmp.gov.in publishes every BBMP work
@@ -173,7 +173,10 @@ async function ifmsGet(path, cookie) {
   const res = await egressFetch(`${DATA_URL}?${path}`, {
     headers: { ...HEADERS_BASE, Cookie: cookie },
   })
-  if (!res.ok) throw new Error(`${path.slice(0, 80)}: ${res.status}`)
+  if (!res.ok) {
+    await res.body?.cancel()
+    throw new Error(`IFMS ${new URLSearchParams(path).get("pAction")} returned HTTP ${res.status}`)
+  }
   const text = await res.text()
   try {
     return JSON.parse(text)
@@ -184,8 +187,14 @@ async function ifmsGet(path, cookie) {
 
 async function fetchWardList(cookie) {
   const data = await ifmsGet("pAction=LoadCombo&pTableName=vssmasters.vss20toward", cookie)
-  if (data.rError) throw new Error(`Ward list: ${data.rError}`)
-  return data
+  if (data?.rError) throw new Error(`IFMS ward list: ${data.rError}`)
+  if (!Array.isArray(data) || !data.length) throw new Error("IFMS ward list missing or empty")
+  for (const ward of data) {
+    if (!/^\d+$/.test(ward?.rid) || typeof ward.rname !== "string" || !ward.rname.trim()) {
+      throw new Error("Invalid IFMS ward list entry")
+    }
+  }
+  return data.map(ward => ({ ...ward, rid: String(ward.rid) }))
 }
 
 async function fetchWardGrid(cookie, rid) {
@@ -196,11 +205,12 @@ async function fetchWardGrid(cookie, rid) {
     pWardIDs: rid, pDateFilterYN: "N", pWardID: rid,
   })
   const data = await ifmsGet(params.toString(), cookie)
-  if (data?.rError) {
-    console.warn(`  ward ${rid}: ${data.rError}`)
-    return []
+  if (data?.rError) throw new Error(`IFMS ward ${rid}: ${data.rError}`)
+  if (!Array.isArray(data)) throw new Error(`Invalid IFMS payment grid for ward ${rid}`)
+  if (data.some(row => typeof row?.wcname !== "string" || !row.wcname.trim())) {
+    throw new Error(`Missing IFMS work order ID in ward ${rid}`)
   }
-  return Array.isArray(data) ? data : []
+  return data
 }
 
 function rowToDb(row, wardNo, wardName) {
@@ -261,13 +271,9 @@ async function ensureSchema() {
   }
 }
 
-async function main() {
-  requireCaBundle()
-  const startedAt = new Date().toISOString()
-  console.log(`[${startedAt}] IFMS refresh started${DRY_RUN ? " (dry-run)" : ""}${WARD_ARG ? ` ward=${WARD_ARG}` : ""}${LIMIT_ARG ? ` limit=${LIMIT_ARG}` : ""}`)
-
-  await ensureSchema()
-
+// The swap replaces every IFMS row. A single failed ward would erase
+// its previous bills, so only a complete scrape may reach the database.
+export async function collectIfmsRows() {
   const cookie = await handshake()
   console.log(`  session established`)
 
@@ -277,34 +283,24 @@ async function main() {
     : allWards.filter(isNewGbaWard)
   console.log(`  ${allWards.length} wards in IFMS, targeting ${targets.length}${WARD_ARG ? "" : " (new GBA only)"}`)
 
-  let totalRows = 0, wardsWithData = 0, failed = 0
+  let wardsWithData = 0
   const allRows = []
 
   const list = LIMIT_ARG ? targets.slice(0, LIMIT_ARG) : targets
   for (let i = 0; i < list.length; i++) {
     const w = list[i]
     const wardNo = parseWardNo(w.rname)
-    try {
-      const rows = await fetchWardGrid(cookie, w.rid)
-      if (rows.length) {
-        wardsWithData++
-        for (const r of rows) {
-          const dbRow = rowToDb(r, wardNo, w.rname)
-          if (dbRow.work_order_id) allRows.push(dbRow)
-        }
-        totalRows += rows.length
-      }
-      if ((i + 1) % 20 === 0 || i === list.length - 1) {
-        console.log(`  [${i + 1}/${list.length}] ${w.rname}: ${rows.length} rows (running total: ${totalRows})`)
-      }
-    } catch (e) {
-      failed++
-      console.warn(`  ${w.rname} FAILED: ${e.message}`)
+    const rows = await fetchWardGrid(cookie, w.rid)
+    if (rows.length) wardsWithData++
+    for (const row of rows) allRows.push(rowToDb(row, wardNo, w.rname))
+    if ((i + 1) % 20 === 0 || i === list.length - 1) {
+      console.log(`  [${i + 1}/${list.length}] ${w.rname}: ${rows.length} rows (running total: ${allRows.length})`)
     }
-    await new Promise(r => setTimeout(r, 250))
+    if (i + 1 < list.length) await new Promise(r => setTimeout(r, 250))
   }
 
-  console.log(`  Done scraping: ${allRows.length} raw rows from ${wardsWithData}/${list.length} wards (${failed} failures)`)
+  console.log(`  Done scraping: ${allRows.length} raw rows from ${wardsWithData}/${list.length} wards`)
+  if (!allRows.length) throw new Error("IFMS returned no work orders. Previous data left unchanged.")
 
   // IFMS returns one row per bill-stage (work order raised → SBR → BR →
   // payment released), so the same work_order_id appears multiple times
@@ -323,33 +319,30 @@ async function main() {
   const deduped = [...byKey.values()]
   console.log(`  After dedupe on (work_order_id, fy): ${deduped.length} unique rows`)
 
+  return deduped
+}
+
+async function main() {
+  requireCaBundle()
+  const startedAt = new Date().toISOString()
+  console.log(`[${startedAt}] IFMS refresh started${DRY_RUN ? " (dry-run)" : ""}${WARD_ARG ? ` ward=${WARD_ARG}` : ""}${LIMIT_ARG ? ` limit=${LIMIT_ARG}` : ""}`)
+
+  if (!DRY_RUN && (WARD_ARG !== null || LIMIT_ARG !== null)) {
+    throw new Error("IFMS --ward and --limit require --dry-run because a refresh replaces all IFMS rows")
+  }
+  const deduped = await collectIfmsRows()
+
   if (DRY_RUN) {
-    console.log("Dry-run sample row:")
-    console.log(JSON.stringify(deduped[0] ?? {}, null, 2))
+    console.log("Dry-run complete. No database changes.")
     return
   }
 
-  // Guard against accidental wipeout: only proceed if we have real rows in
-  // hand. A zero-row ingest most likely means the session broke — keep the
-  // existing data rather than delete it.
-  if (deduped.length === 0) {
-    console.warn("Zero rows parsed — not touching bbmp_work_orders.")
-    return
-  }
-
-  // A partial scrape must not replace a complete table: every IFMS row is
-  // swapped out below, so wards that failed would lose all their work orders.
-  if (failed > list.length * MAX_FAILED_WARD_SHARE) {
-    throw new Error(`${failed} of ${list.length} wards failed to scrape; not touching bbmp_work_orders`)
-  }
-
+  await ensureSchema()
   await replaceIfmsRows(deduped)
   console.log(`[${new Date().toISOString()}] Done. Replaced IFMS work orders with ${deduped.length} rows.`)
 }
 
 const STAGING = "bbmp_work_orders_ifms_staging"
-/** More failed wards than this share and the run stops before any write. */
-export const MAX_FAILED_WARD_SHARE = 0.1
 
 /** Dollar-quote a SQL literal with a tag the text cannot contain. */
 export function dollarQuote(text) {
