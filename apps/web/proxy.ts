@@ -78,11 +78,21 @@ export default function proxy(req: NextRequest) {
   return NextResponse.next()
 }
 
+// Next extracts these literals at build time. Only the city host and a
+// preview's ?host= override can redirect a normal /india URL. In particular,
+// cached constituency pages and numeric project pages need no function.
+// Keep the root and future cutover paths in sync with resolveSurface.
 export const config = {
-  /**
-   * Skip API routes, Next internals and any path with a file extension.
-   * apps/web/public/india-pc.geojson is 1.4 MB and served on every India map
-   * load — it must not pay for a middleware invocation.
-   */
-  matcher: ["/((?!api/|_next/|_vercel/|.*\\.[a-zA-Z0-9]+$).*)"],
+  matcher: [
+    "/",
+    "/how-it-works",
+    "/data",
+    "/admin",
+    "/c/:path*",
+    "/projects:path(.*)",
+    // Merged OCMS links may be percent-encoded, including the first letter.
+    "/india/projects/:code([o%][^/]*)",
+    { source: "/india/:path*", has: [{ type: "host", value: "bengaluru(?:\\..*)?" }] },
+    { source: "/india/:path*", has: [{ type: "query", key: "host" }] },
+  ],
 }
