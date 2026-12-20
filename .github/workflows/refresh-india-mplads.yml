@@ -58,8 +58,8 @@ jobs:
           if [ "$code" = "200" ]; then
             echo "ready=true" >> "$GITHUB_OUTPUT"
           else
-            echo "ready=false" >> "$GITHUB_OUTPUT"
-            echo "::notice::in_mplads_summary is not reachable (HTTP $code) - the India schema migration has not been applied yet. Skipping."
+            echo "::error::in_mplads_summary unreachable (HTTP $code)"
+            exit 1
           fi
 
       - name: Run MPLADS adapter

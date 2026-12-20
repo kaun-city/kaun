@@ -37,8 +37,8 @@
  *   in_mp_activity refuses to store 0 for a member flagged metrics_excluded —
  *   it must store NULL. That protection is only as good as is_minister, so a
  *   refresh that loses the minister list must NOT quietly reset the column to
- *   false. If the PRS download fails, is_minister/minister_note are dropped
- *   from the UPDATE set entirely and the existing values survive untouched.
+ *   false. If PRS fails, stop before the upsert. PostgREST merges every supplied
+ *   column even when the SQL sink would have omitted it.
  *
  *   Rajya Sabha needs none of this: its payload carries currentMinister
  *   directly.
@@ -47,7 +47,8 @@ import { openSink } from "./lib/sink.mjs"
 import { politeFetch } from "./lib/http.mjs"
 import { loadPcReference, loadAliases, aliasCandidate } from "./lib/pc-reference.mjs"
 import { normalizeConstituencyName } from "./lib/pc-code.mjs"
-import { parseCsv } from "../lib/parsers.mjs"
+import { fetchPrsMpTrack, prsSeatKey } from "./lib/prs-track.mjs"
+export { MINISTER_NOTE_RE, parsePrsMpTrack } from "./lib/prs-track.mjs"
 import { opt, banner, run } from "./lib/cli.mjs"
 
 const LOADER = "sansad-roster"
@@ -55,9 +56,6 @@ const LOADER = "sansad-roster"
 const SANSAD = "https://sansad.in"
 const LS_MEMBERS = `${SANSAD}/api_ls/member`
 const RS_MEMBERS = `${SANSAD}/api_rs/member/sitting-members`
-const PRS_MP_TRACK =
-  "https://prsindia.org/mptrack/download?file_path=files/mptrack/18-lok-sabha/Mp-Track/18%20LS%20MP%20Track.csv"
-
 const HEADERS = { Accept: "application/json, */*", Referer: `${SANSAD}/` }
 
 /** Terms Kaun tracks. term_label is part of in_mps' natural key. */
@@ -165,34 +163,6 @@ export function rsMemberRow(m) {
   }
 }
 
-/**
- * PRS states the minister exclusion in words, per MP, in mp_note. That exact
- * sentence is the corroborating source the schema comment cites, so match on
- * its stable core rather than on a list of names.
- */
-export const MINISTER_NOTE_RE = /this mp is a minister/i
-
-export function parsePrsMpTrack(csvText) {
-  const rows = parseCsv(csvText)
-  if (rows.length < 2) return []
-  const head = rows[0]
-  const idx = Object.fromEntries(head.map((h, i) => [h.trim(), i]))
-  for (const n of ["mp_name", "pc_name", "state", "mp_note", "mp_house"]) {
-    if (!(n in idx)) throw new Error(`PRS CSV missing column ${n}`)
-  }
-  return rows.slice(1)
-    .filter(r => r.length > idx.mp_house)
-    .map(r => ({
-      mp_name: r[idx.mp_name],
-      pc_name: r[idx.pc_name],
-      state: r[idx.state],
-      house: /rajya/i.test(r[idx.mp_house] ?? "") ? "RS" : "LS",
-      mp_note: r[idx.mp_note] ?? "",
-      is_minister: MINISTER_NOTE_RE.test(r[idx.mp_note] ?? ""),
-      mp_election_index: idx.mp_election_index !== undefined ? r[idx.mp_election_index] : null,
-    }))
-}
-
 /* -------------------------------------------------------------------------- */
 /* extract                                                                     */
 /* -------------------------------------------------------------------------- */
@@ -240,7 +210,7 @@ async function fetchAllRs() {
 
 /* -------------------------------------------------------------------------- */
 
-async function main() {
+export async function runRoster() {
   const houses = (opt("house", "LS,RS") ?? "LS,RS").toUpperCase().split(",").map(s => s.trim())
   const apply = banner(LOADER, { houses: houses.join("+") })
   const sink = openSink({ loader: LOADER, apply })
@@ -260,15 +230,12 @@ async function main() {
     const { members, total } = await fetchAllLs()
     sink.count("sansad LS records", members.length)
     if (total != null && members.length !== total) {
-      sink.warn(`LS roster incomplete: fetched ${members.length} of ${total} reported records`)
+      throw new Error(`LS roster incomplete: fetched ${members.length} of ${total} reported records`)
     }
 
     // PRS MP Track — the minister flag. A failure here must not clear the flag.
-    try {
-      const csv = await politeFetch(PRS_MP_TRACK, {
-        namespace: "prs", json: false, maxAgeMs: 7 * 24 * 3600e3,
-      })
-      const prs = parsePrsMpTrack(csv).filter(r => r.house === "LS")
+    {
+      const prs = await fetchPrsMpTrack()
       prsAvailable = prs.length > 0
       prsMinisterRows = prs.filter(r => r.is_minister)
       sink.count("PRS LS rows", prs.length)
@@ -279,7 +246,9 @@ async function main() {
           stateName: r.state, name: r.pc_name, aliases,
         }) ?? { pc_code: null, reason: "no_pc_reference" }
         if (res.pc_code) {
-          prsByPc.set(res.pc_code, r)
+          const key = prsSeatKey(res.pc_code, r.sitting)
+          if (prsByPc.has(key)) throw new Error(`Ambiguous PRS members for ${key}`)
+          prsByPc.set(key, r)
         } else if (r.is_minister) {
           // Only worth a human's time when it costs us a minister flag.
           aliasCandidates.push(aliasCandidate({
@@ -290,9 +259,6 @@ async function main() {
         }
       }
       sink.count("PRS rows resolved to a seat", prsByPc.size)
-    } catch (e) {
-      sink.warn(`PRS MP Track unavailable (${e.message.slice(0, 120)}). ` +
-        `is_minister / minister_note will be left exactly as they are in the database.`)
     }
 
     for (const m of members) {
@@ -303,7 +269,9 @@ async function main() {
       }
       const res = reference?.resolve({
         source: "sansad", sourceKey: String(base.mpsno),
-        stateName: base.state_name, name: base.constituency_label, aliases,
+        // Sansad uses Keralam for the same 20 seats the reference calls Kerala.
+        stateName: base.state_name === "Keralam" ? "Kerala" : base.state_name,
+        name: base.constituency_label, aliases,
       }) ?? { pc_code: null, reason: "no_pc_reference" }
 
       if (res.pc_code) {
@@ -319,7 +287,7 @@ async function main() {
         }))
       }
 
-      const prsRow = base.pc_code ? prsByPc.get(base.pc_code) : null
+      const prsRow = base.pc_code ? prsByPc.get(prsSeatKey(base.pc_code, base.status === "Sitting")) : null
       base.is_minister = Boolean(prsRow?.is_minister)
       base.minister_note = prsRow?.is_minister ? clean(prsRow.mp_note) : null
       rows.push(base)
@@ -332,7 +300,7 @@ async function main() {
     sink.count("sansad RS records (all history)", fetched)
     sink.count("sansad RS sitting members", members.length)
     if (fetched !== total) {
-      sink.warn(`RS roster incomplete: fetched ${fetched} of ${total} reported records`)
+      throw new Error(`RS roster incomplete: fetched ${fetched} of ${total} reported records`)
     }
     for (const m of members) {
       const row = rsMemberRow(m)
@@ -382,17 +350,15 @@ async function main() {
     process.exit(1)
   }
 
-  // If PRS was unavailable, do not let the refresh clear a minister flag.
-  const key = ["mpsno", "house", "term_label"]
-  const allCols = [...new Set(rows.flatMap(r => Object.keys(r)))]
-  const protectedCols = prsAvailable ? [] : ["is_minister", "minister_note"]
-  const updateColumns = allCols.filter(c => !key.includes(c) && !protectedCols.includes(c))
-  if (protectedCols.length && houses.includes("LS")) {
-    sink.note("PRS unavailable → is_minister / minister_note excluded from the UPDATE set")
+  if (houses.includes("LS") && (resolved.length !== ls.length || !ls.length
+    || prsByPc.size !== ls.length || ls.some(r => !prsByPc.has(prsSeatKey(r.pc_code, r.status === "Sitting"))))) {
+    sink.finish({ gate: "failed" })
+    throw new Error("Incomplete LS18 roster or PRS coverage. Existing records preserved.")
   }
-
-  await sink.upsert("in_mps", rows, { conflict: key, batch: 200, updateColumns })
+  const key = ["mpsno", "house", "term_label"]
+  await sink.upsert("in_mps", rows, { conflict: key, batch: 200 })
   sink.finish({ prs_available: prsAvailable })
+  return ls
 }
 
-run(main, import.meta.url)
+run(runRoster, import.meta.url)

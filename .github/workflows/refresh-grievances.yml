@@ -1,4 +1,5 @@
 name: Refresh BBMP Grievances
+run-name: ${{ (github.event_name == 'schedule' || (inputs.mode == 'apply' && !inputs.year)) && 'Full refresh / grievances' || 'Manual grievances / partial or dry run' }}
 
 on:
   schedule:
@@ -7,8 +8,13 @@ on:
   workflow_dispatch:
     inputs:
       year:
-        description: 'Specific year to refresh (leave blank for current + last year)'
+        description: 'Year from 2026 onward (blank uses latest available year)'
         default: ''
+      mode:
+        type: choice
+        description: Compare with loaded data or publish
+        options: [dry-run, apply]
+        default: dry-run
 
 jobs:
   refresh:
@@ -19,16 +25,18 @@ jobs:
 
       - uses: actions/setup-node@v5
         with:
-          node-version: '20'
+          node-version: '24'
+          cache: npm
+      - run: npm ci --ignore-scripts --no-fund --no-audit
 
       - name: Run Grievances scraper
         env:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
-          SUPABASE_MANAGEMENT_TOKEN: ${{ secrets.SUPABASE_MANAGEMENT_TOKEN }}
+          MODE: ${{ inputs.mode || 'apply' }}
+          YEAR: ${{ inputs.year }}
         run: |
-          ARGS=""
-          if [ -n "${{ github.event.inputs.year }}" ]; then
-            ARGS="--year=${{ github.event.inputs.year }}"
-          fi
-          node scripts/refresh-grievances.mjs $ARGS
+          args=()
+          if [[ "$MODE" != apply ]]; then args+=(--dry-run); fi
+          if [[ -n "$YEAR" ]]; then args+=("--year=$YEAR"); fi
+          node scripts/refresh-grievances.mjs "${args[@]}"

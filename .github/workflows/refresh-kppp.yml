@@ -1,4 +1,5 @@
 name: Refresh KPPP Tenders
+run-name: Full refresh / kppp
 
 on:
   schedule:
@@ -24,6 +25,8 @@ jobs:
 
       - name: Run KPPP scraper
         env:
+          KAUN_EGRESS_URL: https://kaun.city/api/egress
+          KAUN_EGRESS_SECRET: ${{ secrets.CRON_SECRET }}
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
           SUPABASE_MANAGEMENT_TOKEN: ${{ secrets.SUPABASE_MANAGEMENT_TOKEN }}

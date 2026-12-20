@@ -194,6 +194,7 @@ export interface WardStats {
 }
 
 export interface WardGrievances {
+  data_source?: string
   year: number
   total_complaints: number
   closed: number
@@ -221,6 +222,7 @@ export interface WardProperties {
 }
 
 export interface WardTradeLicenses {
+  data_source?: string
   year: number
   total_licenses: number
   new_licenses: number

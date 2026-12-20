@@ -1,100 +1,65 @@
 #!/usr/bin/env node
-// refresh-trade-licenses.mjs — Re-download BBMP trade license CSVs from opencity.in
-// Usage: node scripts/refresh-trade-licenses.mjs
-// Env:   SUPABASE_URL, SUPABASE_SERVICE_KEY, SUPABASE_MANAGEMENT_TOKEN
+// The BBMP register closed in September 2026. Import the final 2026 archive
+// only. Previous years have different labels and coverage in OpenCity.
+import { pathToFileURL } from "node:url"
+import { download, publish } from "./lib/bbmp-ward-refresh.mjs"
 
-import { upsertRows } from "./lib/db.mjs"
-
-const DATASET_ID = "f13f0085-cb3c-4e1b-92c2-1e3134e770f0"
-
-function parseCsvLine(line) {
-  const fields = []; let cur = "", inQ = false
-  for (const ch of line) {
-    if (ch === '"') { inQ = !inQ }
-    else if (ch === "," && !inQ) { fields.push(cur.trim()); cur = "" }
-    else cur += ch
-  }
-  fields.push(cur.trim())
-  return fields
-}
-
-async function main() {
-  console.log(`[${new Date().toISOString()}] Trade licenses refresh started`)
-
-  // Get resource list
-  const pkgRes = await fetch(`https://data.opencity.in/api/3/action/package_show?id=${DATASET_ID}`)
-  const pkg = await pkgRes.json()
-  const resources = pkg.result?.resources ?? []
-  console.log(`  ${resources.length} constituency CSVs found`)
-
-  let totalUpserted = 0
-
-  for (const res of resources) {
-    const acName = res.name.replace(" Constituency Trade Licenses", "").trim()
-    console.log(`  ${acName}...`)
-
-    try {
-      const r = await fetch(res.url, { headers: { "User-Agent": "KaunBot/1.0" } })
-      if (!r.ok) throw new Error(`HTTP ${r.status}`)
-      const text = await r.text()
-      const lines = text.split("\n").slice(1).filter(l => l.trim().length > 5)
-
-      // Aggregate by ward x year
-      const agg = new Map()
-      for (const line of lines) {
-        const f = parseCsvLine(line)
-        if (f.length < 13) continue
-        const appType = f[0], dateStr = f[1], paidStr = f[10], ward = f[12]?.trim()
-        const majorTrade = f[5]?.trim() ?? ""
-        if (!ward || ward.length < 2) continue
-        const yearMatch = dateStr.match(/(\d{4})/)
-        if (!yearMatch) continue
-        const year = parseInt(yearMatch[1], 10)
-        if (year < 2015 || year > 2030) continue
-        const paid = parseFloat(paidStr.replace(/[^\d.]/g, "")) || 0
-        const key = `${ward}|||${year}`
-        if (!agg.has(key)) agg.set(key, { ward, ac: acName, year, total: 0, newL: 0, renewal: 0, revenue: 0, trades: new Map() })
-        const d = agg.get(key)
-        d.total++
-        if (appType === "New") d.newL++; else d.renewal++
-        d.revenue += paid
-        if (majorTrade && majorTrade !== "\\N" && majorTrade.length > 2) {
-          const t = majorTrade.substring(0, 50)
-          d.trades.set(t, (d.trades.get(t) ?? 0) + 1)
-        }
-      }
-
-      // Build rows
-      const rows = []
-      for (const d of agg.values()) {
-        let topTrade = null, maxCount = 0
-        for (const [t, c] of d.trades) { if (c > maxCount) { maxCount = c; topTrade = t } }
-        rows.push({
-          city_id: "bengaluru",
-          ward_name: d.ward,
-          assembly_constituency: d.ac,
-          year: d.year,
-          total_licenses: d.total,
-          new_licenses: d.newL,
-          renewals: d.renewal,
-          total_revenue: Math.round(d.revenue * 100) / 100,
-          top_trade_type: topTrade,
-          data_source: "data.opencity.in",
-        })
-      }
-
-      // Batch upsert
-      for (let i = 0; i < rows.length; i += 100) {
-        await upsertRows("ward_trade_licenses", rows.slice(i, i + 100), "ward_name,year")
-      }
-      totalUpserted += rows.length
-      console.log(`    ${rows.length} ward-year rows upserted`)
-    } catch (e) {
-      console.error(`    FAILED: ${e.message}`)
+export function tradeRows(records) {
+  const wards = new Map()
+  const applications = new Map()
+  for (const record of records) {
+    const date = record.Date
+    if (date?.getUTCFullYear() !== 2026) continue
+    const id = record["Application ID"]
+    const ward = record.Ward?.trim()
+    const ac = record.Constituency?.trim()
+    const type = record["Application Type"]
+    const amount = record["Total Paid Amount"]
+    if (!id || !ward || !ac || !["New", "Renewal"].includes(type) || !Number.isFinite(amount) || amount < 0)
+      throw new Error("Invalid trade application")
+    let row = wards.get(ward)
+    if (!row) {
+      row = { city_id: "bengaluru", ward_name: ward, assembly_constituency: ac, year: 2026,
+        total_licenses: 0, new_licenses: 0, renewals: 0, total_revenue: 0, trades: new Map(),
+        data_source: "Vonter/bbmp-trade-license ODbL 1.0 2026-09-12" }
+      wards.set(ward, row)
+    }
+    if (row.assembly_constituency !== ac) throw new Error("Ambiguous ward constituency")
+    // One application can have several trade lines, each repeating the entire fee.
+    const signature = JSON.stringify([date, ward, type, amount])
+    let app = applications.get(id)
+    if (!app) {
+      app = { signature, trades: new Set() }
+      applications.set(id, app)
+      row.total_licenses++
+      if (type === "New") row.new_licenses++
+      else row.renewals++
+      row.total_revenue += Math.round(amount * 100)
+    }
+    if (app.signature !== signature) throw new Error("Conflicting trade application")
+    const trade = record["Major Trade"]?.trim()
+    if (trade && !app.trades.has(trade)) {
+      app.trades.add(trade)
+      row.trades.set(trade, (row.trades.get(trade) ?? 0) + 1)
     }
   }
-
-  console.log(`[${new Date().toISOString()}] Done. Total upserted: ${totalUpserted}`)
+  return [...wards.values()].map(({ trades, ...row }) => ({
+    ...row, total_revenue: row.total_revenue / 100,
+    top_trade_type: [...trades].sort((a, b) => b[1] - a[1])[0]?.[0] ?? null,
+  }))
 }
 
-main().catch(e => { console.error("Fatal:", e); process.exit(1) })
+async function main(args) {
+  if (args.some(a => a !== "--dry-run")) throw new Error("Usage: refresh-trade-licenses.mjs [--dry-run]")
+  const rows = tradeRows(await download("trade-license", [
+    "Application ID", "Application Type", "Date", "Ward", "Constituency", "Total Paid Amount", "Major Trade",
+  ], {
+    ref: "fed3e59f8f76a522b74d217c42dcb644cc494ea7",
+    sha256: "eb369968ced6cc82a5357e454b83d791c3c4b9e43f21d7979b8690d8b6639178",
+  }))
+  if (rows.length !== 198 || rows.reduce((n, r) => n + r.total_licenses, 0) !== 68803)
+    throw new Error("Unexpected coverage for the final trade archive")
+  await publish({ table: "ward_trade_licenses", year: 2026, rows, count: "total_licenses", dryRun: args.includes("--dry-run") })
+}
+
+if (import.meta.url === pathToFileURL(process.argv[1]).href) await main(process.argv.slice(2))

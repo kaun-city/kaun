@@ -21,6 +21,15 @@
 | MLA LAD Funds | Multiple AC-level CSVs | 28 ACs | 2013-2018 |
 | Pothole Complaints | — | Per ward | 2022 |
 
+## Bengaluru archives and updates from 2026
+
+Historical ward statistics through 2025 retain the OpenCity imports. The 2025 grievance figures cover only part of that year. Use the source labels when comparing annual figures.
+
+- [Vonter’s BBMP trade licence archive](https://github.com/Vonter/bbmp-trade-license) ends on 12 September 2026. The BBMP portal closed and its successor does not publish the applications. Kaun counts each 2026 application and fee once, even when it lists several trades. The archive covers applications, not confirmed approvals.
+- [Vonter’s Sahaaya complaint records](https://github.com/Vonter/bbmp-citizen-grievances) supply the 2026 grievance figures. The date shown is the latest filing in the extract. Each complaint counts once against the ward label in the source. The labels span changes in ward boundaries and do not represent a count of current wards.
+
+These Vonter datasets and Kaun's derived 2026 ward tables are available under the [Open Database License 1.0](https://opendatacommons.org/licenses/odbl/1-0/). Individual records may be subject to BBMP copyright. The [trade](https://github.com/kaun-city/kaun/blob/master/scripts/refresh-trade-licenses.mjs) and [grievance](https://github.com/kaun-city/kaun/blob/master/scripts/refresh-grievances.mjs) scripts publish the transformation logic.
+
 ## API Usage
 
 ```bash
@@ -40,4 +49,4 @@ All opencity.in data is published under open licenses. Always cite:
 > Source: opencity.in / Open City Foundation
 
 ---
-*Last updated: 2026-04-21*
+*Last updated: 2026-12-20*

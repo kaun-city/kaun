@@ -1,4 +1,5 @@
 name: Refresh India MP Roster + Activity
+run-name: ${{ (github.event_name == 'schedule' || (inputs.mode == 'apply' && inputs.job == 'roster-then-activity')) && 'Full refresh / india-roster' || 'Manual india-roster / partial or dry run' }}
 
 # Weekly. The roster changes slowly (bypolls, deaths, resignations) and
 # attendance only moves while Parliament sits, so once a week is plenty.
@@ -48,10 +49,6 @@ jobs:
         with:
           node-version: '20'
 
-      # The India schema is additive and lands separately (PR #63). Until it is
-      # applied, a scheduled run should be a clear no-op rather than a weekly
-      # red X — a loader failing on a missing table tells nobody anything they
-      # do not already know.
       - name: Check the India schema is present
         id: preflight
         env:
@@ -65,8 +62,8 @@ jobs:
           if [ "$code" = "200" ]; then
             echo "ready=true" >> "$GITHUB_OUTPUT"
           else
-            echo "ready=false" >> "$GITHUB_OUTPUT"
-            echo "::notice::in_constituencies is not reachable (HTTP $code) - the India schema migration has not been applied yet. Skipping."
+            echo "::error::in_constituencies unreachable (HTTP $code)"
+            exit 1
           fi
 
       - name: Run India roster / activity
@@ -90,8 +87,12 @@ jobs:
 
           case "$JOB" in
             roster-then-activity)
-              node scripts/india/sansad-roster.mjs $FLAG
-              node scripts/india/mp-activity.mjs $FLAG
+              if [ "$MODE" = "apply" ]; then
+                node scripts/india/sansad-roster.mjs --apply
+                node scripts/india/mp-activity.mjs --apply
+              else
+                node scripts/india/mp-activity.mjs --preview-roster
+              fi
               ;;
             seed-constituencies)  node scripts/india/seed-constituencies.mjs $FLAG ;;
             sansad-roster)        node scripts/india/sansad-roster.mjs $FLAG ;;
@@ -116,7 +117,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: india-roster-reports
+          name: ${{ hashFiles('.artifacts/india/mp-activity.review-attendance-session-*.json') != '' && 'india-roster-attendance-review' || 'india-roster-reports' }}
           path: .artifacts/india/
           if-no-files-found: ignore
           retention-days: 30

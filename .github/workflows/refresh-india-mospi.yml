@@ -49,8 +49,6 @@ jobs:
       - name: Install parser dependencies
         run: pip install -r scripts/india/mospi/requirements.txt
 
-      # Same reasoning as refresh-india-roster: until the additive India schema
-      # (PR #63) is applied, a scheduled run should be a visible no-op.
       - name: Check the India schema is present
         id: preflight
         env:
@@ -64,8 +62,8 @@ jobs:
           if [ "$code" = "200" ]; then
             echo "ready=true" >> "$GITHUB_OUTPUT"
           else
-            echo "ready=false" >> "$GITHUB_OUTPUT"
-            echo "::notice::in_central_projects is not reachable (HTTP $code) - the India schema migration has not been applied yet. Skipping."
+            echo "::error::in_central_projects unreachable (HTTP $code)"
+            exit 1
           fi
 
       - name: Load MoSPI flash report

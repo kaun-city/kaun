@@ -16,6 +16,7 @@
 /** Hosts the relay will fetch. Anything else is refused. */
 export const EGRESS_HOSTS = {
   "paimana-proj.mospi.gov.in": { http: false },
+  "kppp.karnataka.gov.in": { http: false },
   "accounts.bbmp.gov.in": { http: false },
   // Sakala's ASP.NET pages redirect to http:// URLs on the same host.
   "sakala.kar.nic.in": { http: true },
@@ -82,6 +83,10 @@ export function egressTarget(raw) {
   if (!rule) return { error: `host ${url.hostname} is not relayed` }
   if (url.protocol !== "https:" && !(url.protocol === "http:" && rule.http)) return { error: `${url.protocol} is not allowed for ${url.hostname}` }
   if (url.username || url.password || (url.port && url.port !== (url.protocol === "https:" ? "443" : "80"))) return { error: "credentials and ports are not relayed" }
+  if (url.hostname === "kppp.karnataka.gov.in" &&
+      !/^\/supplier-registration-service\/v1\/api\/portal-service\/(?:works\/|services\/)?search-eproc-tenders$/.test(url.pathname)) {
+    return { error: "only public KPPP tender searches are relayed" }
+  }
   return { url }
 }
 

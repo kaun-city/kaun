@@ -545,7 +545,7 @@ export function SpendTab({
               <div key={tl.year} className="py-2.5">
                 <div className="mb-1.5 flex items-baseline justify-between gap-3">
                   <span className={`text-sm text-ink ${FIGURE}`}>{tl.year}</span>
-                  <span className="text-xs text-ink/70"><span className={`text-sm text-ink ${FIGURE}`}>{tl.total_licenses.toLocaleString("en-IN")}</span> licenses</span>
+                  <span className="text-xs text-ink/70"><span className={`text-sm text-ink ${FIGURE}`}>{tl.total_licenses.toLocaleString("en-IN")}</span> {tl.data_source?.startsWith("Vonter/") ? "applications" : "licenses"}</span>
                 </div>
                 <div className="grid grid-cols-3 gap-2">
                   <div>
@@ -567,7 +567,12 @@ export function SpendTab({
               </div>
             ))}
           </div>
-          <Provenance label="2021-23" source="BBMP" />
+          <Provenance
+            label={tradeLicenses.some(t => t.data_source?.startsWith("Vonter/"))
+              ? "2026 through 12 Sep via Vonter (ODbL). Earlier years via OpenCity."
+              : "OpenCity"}
+            source="BBMP"
+          />
         </section>
       )}
     </div>
