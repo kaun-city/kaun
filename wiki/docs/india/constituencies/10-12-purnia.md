@@ -60,7 +60,7 @@ geometry disagree the order's text is the fixed point — the published AC bound
 | Term | LS18 |
 | Status | Sitting |
 | Terms served | 6 |
-| Age | 58 |
+| Age | 59 |
 | Gender | Male |
 | Profession | Agriculturist |
 | Official profile | [sansad.in](https://sansad.in/ls/members/biography/554) |
@@ -109,7 +109,7 @@ average of them measures none of them.
 | 25/11/2024 to 20/12/2024 | 20 | 14 | 70.0% | — | 300 | — | — |
 | 22/07/2024 to 09/08/2024 | 16 | 13 | 81.3% | — | 525 | — | — |
 | 24/06/2024 to 02/07/2024 | 8 | 5 | 62.5% | — | 103 | — | — |
-| Term to date (Sixth Term) | — | — | 80.3% | 141 | 71 | 0 | — |
+| Term to date (Sixth Term) | — | — | 79.4% | 142 | 71 | 0 | — |
 
 _A dash is a value the source does not record. It is never a zero._
 
@@ -153,4 +153,4 @@ The 6 projects in Bihar furthest above sanctioned cost, as of the Oct 2026 repor
 | Attendance, questions, debates | [PRS Legislative Research MP Track and sansad.in](https://prsindia.org/mptrack) | Ministers and the Speaker are excluded by the source itself; see the note above. |
 | Central projects ≥ ₹150 crore | [MoSPI Flash Report, Table 6 (PAIMANA)](https://www.mospi.gov.in) | Monthly, with a ~7–8 week publication lag. Published with a state column and nothing finer. |
 
-_Auto-generated on 2026-12-20 by [`scripts/generate-wiki/india-index.mjs`](https://github.com/kaun-city/kaun/blob/master/scripts/generate-wiki/india-index.mjs), reading the kaun.city Supabase tables with the public anon key. Refreshed weekly by the `refresh-india-wiki` workflow; if something looks wrong the source of truth is the database, so please [open an issue](https://github.com/kaun-city/kaun/issues/new) with the seat code and the correction._
+_Auto-generated on 2026-12-27 by [`scripts/generate-wiki/india-index.mjs`](https://github.com/kaun-city/kaun/blob/master/scripts/generate-wiki/india-index.mjs), reading the kaun.city Supabase tables with the public anon key. Refreshed weekly by the `refresh-india-wiki` workflow; if something looks wrong the source of truth is the database, so please [open an issue](https://github.com/kaun-city/kaun/issues/new) with the seat code and the correction._
